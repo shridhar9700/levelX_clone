@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/pace-dashboard-gate.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+<title>Competencies - PACE 2027</title>
+<link rel="stylesheet" href="/pace-theme.css">
+<link rel="stylesheet" href="/competency-pages.css?v=20260731-colspace">
+<link rel="stylesheet" href="/pace-assessments.css?v=20260817-main-assess3">
+<link rel="stylesheet" href="/pace-competency-certificate.css?v=20260908-badgeimg23">
+<link rel="stylesheet" href="/pace-placement-badges.css?v=20261102-invite6">
+</head>
+<body>
+<div class="pace-app acad-app">
+  <div class="pace-overlay acad-overlay" id="pace-overlay"></div>
+  <aside class="pace-sidebar acad-sidebar" id="pace-sidebar">
+    <div class="pace-brand acad-sidebar-brand" data-logo></div>
+    <a href="/" target="_top" class="pace-home-link acad-home-link">← Back to home</a>
+    <div class="pace-profile acad-profile-card">
+      <span class="pace-profile-badge acad-profile-badge" id="pace-profile-badge">YOG</span>
+    </div>
+    <nav class="pace-nav acad-nav" id="pace-nav"></nav>
+    <div class="pace-sb-footer acad-sidebar-footer">PACE 2027 · YOG Batch</div>
+  </aside>
+  <div class="acad-body">
+  <div class="pace-main acad-main" id="comp-main">
+    <div id="comp-root"></div>
+  </div>
+  </div>
+</div>
+
+<script src="/pace-logo.js"></script>
+<script src="/pace-icons.js"></script>
+<script src="/pace-nav.js"></script>
+<script src="/pace-user-progress.js"></script>
+<script src="/pace-analytics.js?v=20260922-badge-analytics1"></script>
+<script src="/competency-engine.js?v=monthly-calendar-1"></script>
+<script src="/pace-competency-certificate.js?v=20260908-badgeimg23"></script>
+<script src="/pace-placement-badges.js?v=monthly-calendar-1"></script>
+<script src="/competency-level-overview.js"></script>
+<script src="/competency-level-curriculum.js"></script>
+<script src="/pace-courses-overlay.js"></script>
+<script src="/dsa-fast-track-300.js"></script>
+<script src="/frontend-fast-track-100.js"></script>
+<script src="/pace-fastrack-overlay.js?v=20260729-r3"></script>
+<script src="/dsa-hiring-companies.js"></script>
+<script src="/dsa-fast-track.js?v=20260731-noblur2"></script>
+<script src="/frontend-fast-track.js?v=20260729-r3"></script>
+<script src="/competency-fast-track.js?v=20260729-r3"></script>
+<script src="/competency-assessments.js"></script>
+<script src="/competency-v7-patch.js"></script>
+<script src="/pace-backend-api.js?v=20260922-stage-persistence1"></script>
+<script src="/pace-user-dashboard.js?v=20260908-badgeimg17"></script>
+<script src="/pace-assessments.js?v=assessment-specific-links-2"></script>
+<script>
+initPaceShell('competencies');
+
+function getParam(name) {
+  return new URLSearchParams(location.search).get(name);
+}
+
+function renderList() {
+  var root = document.getElementById('comp-root');
+  root.innerHTML =
+    '<div class="comp-list-page">' +
+    '<header class="hi-page-head comp-list-head">' +
+    '<h1 class="hi-page-title">Competencies That Get You Hired</h1>' +
+    '<p class="hi-page-sub">A competency is a job-ready skill you build from Aware to Mastery, with each level verified through assessments and aligned to your target roles.</p>' +
+    '<p class="comp-list-note">' +
+    '<span class="comp-list-note-ico" aria-hidden="true">' +
+    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>' +
+    '</span>' +
+    '<span><strong>Note</strong> Competencies are verified only after you clear their assessments. You don\'t need to complete every competency. Check your target package in Hiring Intelligence and complete the competencies required for that package.</span>' +
+    '</p>' +
+    '</header>' +
+    '<div class="comp-grid" id="comp-grid"></div>' +
+    '</div>';
+
+  document.getElementById('comp-grid').innerHTML = renderCompetencyGrid();
+  initCompetencyCards(document.getElementById('comp-grid'));
+  if (typeof setCompetencyNavRoute === 'function') setCompetencyNavRoute(null);
+}
+
+function renderPage() {
+  var compId = (typeof getPaceCompIdFromUrl === 'function' ? getPaceCompIdFromUrl() : null) || getParam('c');
+  var tab = getParam('tab') || 'overview';
+  var sub = getParam('sub');
+  if (compId && typeof getCompetencyDef === 'function' && getCompetencyDef(compId)) {
+    document.getElementById('comp-root').innerHTML = renderCompetencyTabPage(compId, tab, sub);
+    initCompetencyTabPage(compId, tab, sub);
+    if (typeof wireCompetencyCertificateCards === 'function') {
+      wireCompetencyCertificateCards(document.getElementById('comp-root'));
+    }
+  } else {
+    renderList();
+  }
+}
+
+function applyCompetencyProfileBadge() {
+  applyPaceProfile();
+  var verified = getVerifiedCompetencyCount();
+  var badge = document.getElementById('pace-profile-badge');
+  if (badge && verified > 0) {
+    badge.textContent = verified + ' verified · ' + COMPETENCY_ENGINE.verifiedPackage + '+';
+  }
+}
+
+renderPage();
+applyCompetencyProfileBadge();
+
+if (typeof fetchAndApplyCompetencyCards === 'function') {
+  fetchAndApplyCompetencyCards().then(function () {
+    renderPage();
+    applyCompetencyProfileBadge();
+  });
+}
+
+if (typeof fetchAndApplyPaceCourses === 'function') {
+  fetchAndApplyPaceCourses().then(function (courses) {
+    if (!courses || !courses.length) return;
+    renderPage();
+    applyCompetencyProfileBadge();
+  });
+}
+
+if (typeof initUserDashboardFromBackend === 'function') {
+  initUserDashboardFromBackend().then(function (dashboard) {
+    if (!dashboard) return;
+    renderPage();
+    applyCompetencyProfileBadge();
+  });
+}
+
+if (typeof initBadgeQualificationsFromBackend === 'function') {
+  initBadgeQualificationsFromBackend().then(function (quals) {
+    renderPage();
+    applyCompetencyProfileBadge();
+  });
+}
+
+if (typeof initBadgeFeatureAccessFromBackend === 'function') {
+  initBadgeFeatureAccessFromBackend().then(function () {
+    renderPage();
+    applyCompetencyProfileBadge();
+  });
+}
+window.addEventListener('pace-badge-feature-access', function () {
+  renderPage();
+  applyCompetencyProfileBadge();
+});
+</script>
+</body>
+</html>

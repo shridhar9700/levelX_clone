@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  /*
+   * Direct visits to the pace.nxtwave.academy domain:
+   *  - if this browser already completed SSO before (a PACE session is
+   *    already stored), let the main app render normally.
+   *  - otherwise send straight to the official SSO login link before any
+   *    nav/hero content has a chance to paint. Runs first, synchronously,
+   *    so there's no flash of the page before the redirect fires.
+   * Auth-token returns from SSO are passed through untouched (handled
+   * further down, which is what actually creates the stored session).
+   */
+  (function () {
+    try {
+      var params = new URLSearchParams(window.location.search || '');
+      var hasToken = !!(params.get('auth_token') || params.get('token') || params.get('authToken') || '').trim();
+      if (hasToken) return;
+
+      var hasExistingSession = false;
+      try {
+        hasExistingSession = !!(
+          sessionStorage.getItem('pace_user') || sessionStorage.getItem('rise_user')
+        );
+      } catch (eSession) {}
+      if (hasExistingSession) return;
+
+      var host = '';
+      try {
+        host = String(window.top.location.hostname || '').toLowerCase();
+      } catch (eHost) {
+        host = String(window.location.hostname || '').toLowerCase();
+      }
+      if (host.indexOf('nxtwave.academy') !== -1) {
+        window.top.location.replace('https://meetings.ccbp.in/mid/acad-pace-2027');
+      }
+    } catch (eSsoDomain) {}
+  })();
+</script>
+<script>
+  /*
+   * Fix for hero cut-off on first load:
+   * `vh` units are resolved against the viewport size the browser/embedding
+   * iframe reports at the moment layout is first computed. In an embedded
+   * preview frame (and on mobile browsers with a collapsing address bar)
+   * that first-reported size can be taller or shorter than the frame's real,
+   * settled size — so a `min-height: 86vh` hero can be laid out against the
+   * wrong number on the very first paint. A `resize`/refresh forces the
+   * browser to recompute against the now-correct size, which is why the bug
+   * "fixes itself" after those events. Reading window.innerHeight directly
+   * (always accurate for the current moment) and re-applying it on load,
+   * resize, and orientation change removes the race entirely.
+   */
+  (function () {
+    function setViewportHeightVar() {
+      document.documentElement.style.setProperty('--vh', window.innerHeight * 0.01 + 'px');
+    }
+    setViewportHeightVar();
+    window.addEventListener('resize', setViewportHeightVar);
+    window.addEventListener('orientationchange', setViewportHeightVar);
+    window.addEventListener('load', setViewportHeightVar);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(setViewportHeightVar);
+    }
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+<title>PACE 2027 Eligible for 2027 YOG Students only</title>
+<link rel="stylesheet" href="/pace-brand.css">
+<link rel="stylesheet" href="/pace-academy-shell.css">
+<link rel="stylesheet" href="/landing-page.css">
+<link rel="icon" href="/brand/academy-icon.png" type="image/png">
+</head>
+<body class="lp-page">
+
+<header class="lp-header">
+  <div class="lp-header-logo" id="lp-logo"></div>
+  <nav class="lp-nav" id="lp-nav" aria-label="Page sections">
+    <a href="#competencies">Roadmap</a>
+    <a href="#checklist">Checklist</a>
+    <a href="#companies">Companies</a>
+    <a href="#guidance">Guidance</a>
+    <a href="#faqs">FAQs</a>
+  </nav>
+  <div class="lp-header-actions">
+    <button type="button" class="lp-menu-btn" id="lp-menu-btn" aria-label="Open sections menu" aria-expanded="false" aria-controls="lp-nav">☰</button>
+    <a href="/dashboard" target="_top" class="lp-cta" data-lp-login>Go to Dashboard</a>
+  </div>
+</header>
+<div class="lp-nav-overlay" id="lp-nav-overlay" hidden></div>
+
+<main class="lp-main">
+
+  <!-- 1. Hero -->
+  <section class="lp-hero" id="top">
+    <div class="lp-hero-atmosphere" aria-hidden="true">
+      <div class="lp-hero-orb lp-hero-orb-a"></div>
+      <div class="lp-hero-orb lp-hero-orb-b"></div>
+    </div>
+    <div class="lp-hero-layout">
+      <div class="lp-hero-copy">
+        <span class="lp-hero-tag">
+          <span class="lp-hero-tag-dot" aria-hidden="true"></span>
+          PACE · Placement Accelerator for Career Excellence
+        </span>
+        <h1>
+          <span class="lp-hero-line">Accelerate your Placement Journey</span>
+          <span class="lp-hero-line">Unlock <em class="lp-hero-em lp-hero-em-blue">Target Packages.</em></span>
+        </h1>
+        <div class="lp-hero-actions">
+          <a href="/dashboard" target="_top" class="lp-cta lp-cta-lg" data-lp-login>Go to Dashboard</a>
+          <a href="#competencies" class="lp-hero-link">See how PACE works <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <aside class="lp-hero-visual" aria-label="1500+ openings for 2027 YOG students">
+        <div class="lp-hero-ring">
+          <div class="lp-hero-circle">
+            <span class="lp-hero-circle-num">1500+</span>
+            <span class="lp-hero-circle-label">Openings</span>
+            <span class="lp-hero-circle-sub">in the next 3 months</span>
+            <span class="lp-hero-circle-yog">for 2027 YOG Students</span>
+          </div>
+        </div>
+        <span class="lp-hero-chip lp-hero-chip-verify">
+          <span class="lp-hero-chip-ico" aria-hidden="true">≡</span>
+          Verify
+        </span>
+        <span class="lp-hero-chip lp-hero-chip-eligible">
+          <span class="lp-hero-chip-ico" aria-hidden="true">✓</span>
+          Eligible
+        </span>
+        <span class="lp-hero-chip lp-hero-chip-unlock">
+          <span class="lp-hero-chip-ico" aria-hidden="true">★</span>
+          Unlock
+        </span>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 2. Placement roadmap -->
+  <section class="lp-section lp-tone-deep" id="competencies">
+    <div class="lp-section-inner">
+      <div class="lp-roadmap-head">
+        <span class="lp-kicker lp-kicker-on-dark">Your placement path</span>
+        <h2>Preparation before Placements</h2>
+      </div>
+
+      <ol class="lp-road-visual" aria-label="Placement roadmap">
+        <li class="lp-road-card">
+          <span class="lp-road-num">01</span>
+          <strong>Learn</strong>
+          <span>Build the skill</span>
+        </li>
+        <li class="lp-road-card is-highlight">
+          <span class="lp-road-num">02</span>
+          <strong>Verify</strong>
+          <span>Clear competency assessments</span>
+        </li>
+        <li class="lp-road-card">
+          <span class="lp-road-num">03</span>
+          <strong>Be Eligible</strong>
+          <span>Unlock packages &amp; companies</span>
+        </li>
+      </ol>
+
+      <p class="lp-road-note">
+        <span class="lp-road-note-ico" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        </span>
+        <span class="lp-road-note-copy">
+          <strong class="lp-road-note-heading">What is a Competency?</strong>
+          <span class="lp-road-note-body">A competency is a job-ready skill area you level up from Aware to Mastery, with each level certified through assessments and mapped to the roles you're targeting.</span>
+        </span>
+      </p>
+    </div>
+  </section>
+
+  <!-- 3. Pre-Assessment Checklist -->
+  <section class="lp-section lp-tone-soft" id="checklist">
+    <div class="lp-section-inner">
+      <div class="lp-checklist-head">
+        <h2>Pre-Assessment Checklist</h2>
+        <span class="lp-checklist-rule" aria-hidden="true"></span>
+      </div>
+      <div class="lp-checklist-grid">
+        <article class="lp-check-card">
+          <span class="lp-check-num lp-check-num-1">01</span>
+          <div>
+            <strong>Learn skills in Competencies</strong>
+            <p>Build DSA, Frontend, Backend, Aptitude and more through structured competency learning.</p>
+          </div>
+        </article>
+        <article class="lp-check-card">
+          <span class="lp-check-num lp-check-num-2">02</span>
+          <div>
+            <strong>Practice using Fastrack Sheets</strong>
+            <p>Use week-wise practice sheets to close gaps faster before assessments.</p>
+          </div>
+        </article>
+        <article class="lp-check-card">
+          <span class="lp-check-num lp-check-num-3">03</span>
+          <div>
+            <strong>Attend Guidance Meet</strong>
+            <p>Join weekly placement guidance to stay aligned with hiring expectations.</p>
+          </div>
+        </article>
+        <article class="lp-check-card">
+          <span class="lp-check-num lp-check-num-4">04</span>
+          <div>
+            <strong>Build your Portfolio beyond NxtWave</strong>
+            <p>Coding profiles, projects, open source and experience that recruiters look for.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Fast-track Preparation Sheets -->
+  <section class="lp-section lp-tone-teal" id="fast-track">
+    <div class="lp-section-inner lp-split">
+      <div class="lp-split-copy">
+        <span class="lp-kicker">Accelerate</span>
+        <h2>Your Fastrack to Placements</h2>
+        <p>
+          Structured week-wise roadmaps and practice sheets designed to help you master every competency faster.
+        </p>
+        <ul class="lp-check-list">
+          <li>Targeted practice for each gap</li>
+          <li>Prioritised topics for upcoming opportunities</li>
+          <li>Faster path from learning to verification</li>
+        </ul>
+      </div>
+      <div class="lp-split-visual">
+        <figure class="lp-shot lp-shot-fastrack">
+          <img
+            src="/assets/landing/fastrack-sheet.png"
+            alt="Fastrack practice sheet preview"
+            width="920"
+            height="640"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Know Companies You're Eligible For -->
+  <section class="lp-section lp-tone-indigo" id="companies">
+    <div class="lp-section-inner lp-elig-split">
+      <div class="lp-elig-preview" aria-hidden="true">
+        <div class="lp-elig-blur">
+          <img
+            class="lp-elig-shot"
+            src="/assets/landing/hiring-intelligence.png"
+            alt=""
+            width="1100"
+            height="720"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <a href="/dashboard" target="_top" class="lp-elig-lock lp-elig-login" data-lp-login>Go to Dashboard</a>
+      </div>
+
+      <div class="lp-elig-copy">
+        <span class="lp-kicker lp-kicker-on-dark">Hiring Intelligence</span>
+        <h2>Discover Your Opportunities</h2>
+        <p>
+          Find companies and packages based on your verified skill level.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Weekly Placement Guidance -->
+  <section class="lp-section lp-tone-soft" id="guidance">
+    <div class="lp-section-inner lp-guide-split">
+      <div class="lp-guide-copy">
+        <span class="lp-kicker">Guidance</span>
+        <h2>Weekly Placement Guidance</h2>
+        <p>
+          Live sessions for 2027 YOG students with hiring insights, roadmaps, and prep
+          that keep you placement-ready every week.
+        </p>
+        <div class="lp-guide-meta">
+          <span class="lp-guide-meta-item">
+            <span class="lp-guide-meta-ico" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </span>
+            Every Saturday
+          </span>
+          <span class="lp-guide-meta-item">
+            <span class="lp-guide-meta-ico" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Z"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
+            </span>
+            Guidance Meet by Leadership team at NxtWave
+          </span>
+        </div>
+      </div>
+      <div class="lp-event-stack" aria-label="Upcoming sessions">
+        <article class="lp-event-card lp-event-card-front">
+          <span class="lp-event-tag">
+            <span class="lp-event-dot" aria-hidden="true"></span>
+            Live session
+          </span>
+          <div class="lp-event-head">
+            <div>
+              <strong>Kotak Hiring Insights</strong>
+              <span class="lp-event-org">NxtWave Leadership Team</span>
+            </div>
+          </div>
+        </article>
+        <article class="lp-event-card lp-event-card-back" aria-hidden="true">
+          <span class="lp-event-tag">
+            <span class="lp-event-dot" aria-hidden="true"></span>
+            Live session
+          </span>
+          <div class="lp-event-head">
+            <div>
+              <strong>Placement Roadmap Guidance</strong>
+              <span class="lp-event-org">NxtWave Leadership Team</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Success Stories -->
+  <section class="lp-section lp-tone-stories" id="stories">
+    <div class="lp-section-inner">
+      <div class="lp-stories-head">
+        <span class="lp-kicker">★ Success stories</span>
+        <h2>Students <em>Who Made It</em></h2>
+        <p>Real stories from NxtWave students who prepared with PACE and landed opportunities.</p>
+      </div>
+      <div class="lp-stories-carousel-wrap">
+        <button type="button" class="lp-stories-nav lp-stories-prev" id="lp-stories-prev" aria-label="Previous stories">‹</button>
+        <div class="lp-stories-track" id="lp-stories-track"></div>
+        <button type="button" class="lp-stories-nav lp-stories-next" id="lp-stories-next" aria-label="Next stories">›</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. FAQs -->
+  <section class="lp-section lp-tone-soft" id="faqs">
+    <div class="lp-section-inner lp-faq-inner">
+      <div class="lp-section-head">
+        <h2>FAQs</h2>
+      </div>
+      <div class="lp-faq-list" id="lp-faq-list"></div>
+    </div>
+  </section>
+
+  <footer class="lp-footer">
+    <div id="lp-footer-logo"></div>
+  </footer>
+</main>
+
+<div class="lp-cs-overlay" id="lp-cs-overlay" role="dialog" aria-modal="true" aria-labelledby="lp-cs-title" hidden>
+  <div class="lp-cs-modal" id="lp-cs-modal">
+    <button type="button" class="lp-cs-close" id="lp-cs-close" aria-label="Close">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="lp-cs-illustration" aria-hidden="true">
+      <svg width="112" height="88" viewBox="0 0 112 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="1" y="1" width="94" height="70" rx="12" fill="#EFF4FF" stroke="#DBE6FE" stroke-width="1.5"/>
+        <circle cx="14" cy="14" r="3" fill="#FF6B6B"/>
+        <circle cx="24" cy="14" r="3" fill="#FFC24B"/>
+        <circle cx="34" cy="14" r="3" fill="#3DD68C"/>
+        <rect x="10" y="28" width="30" height="6" rx="3" fill="#C7D7FE"/>
+        <rect x="10" y="40" width="20" height="6" rx="3" fill="#DBE6FE"/>
+        <rect x="52" y="26" width="34" height="34" rx="8" fill="#DCE6FF"/>
+        <rect x="59" y="46" width="6" height="10" rx="2" fill="#2563EB"/>
+        <rect x="68" y="40" width="6" height="16" rx="2" fill="#3B82F6"/>
+        <rect x="77" y="34" width="6" height="22" rx="2" fill="#60A5FA"/>
+        <circle cx="90" cy="58" r="22" fill="#2563EB"/>
+        <path d="M80 58l6 6 12-13" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <p class="lp-cs-eyebrow" id="lp-cs-eyebrow">WE ARE</p>
+    <h2 class="lp-cs-title" id="lp-cs-title">Launching Soon.</h2>
+    <p class="lp-cs-sub" id="lp-cs-sub">Your personalized PACE Dashboard is getting ready. Stay Tuned!</p>
+    <button type="button" class="lp-cs-btn" id="lp-cs-interested">Interested</button>
+  </div>
+</div>
+
+<script src="/pace-logo.js"></script>
+<script src="/pace-nav.js"></script>
+<script>
+(function () {
+  var SSO_URL = window.PACE_SSO_URL || 'https://meetings.ccbp.in/mid/acad-pace-2027';
+
+  // SSO return on landing → check YOG CSV via /login, then come back here
+  if (typeof paceGetAuthTokenFromUrl === 'function') {
+    var token = paceGetAuthTokenFromUrl();
+    if (token) {
+      window.top.location.replace(
+        '/login?auth_token=' +
+          encodeURIComponent(token) +
+          '&next=' +
+          encodeURIComponent('/')
+      );
+      return;
+    }
+  }
+
+  function isLoggedIn() {
+    return typeof getPaceSessionRaw === 'function' && !!getPaceSessionRaw();
+  }
+
+  function hasLandingAccess() {
+    return typeof paceHasLandingAccess === 'function' ? paceHasLandingAccess() : isLoggedIn();
+  }
+
+  /* ── "Coming Soon" modal — Login is temporarily disabled site-wide ── */
+  var csOverlay = document.getElementById('lp-cs-overlay');
+  var csModal = document.getElementById('lp-cs-modal');
+
+  var csEyebrow = document.getElementById('lp-cs-eyebrow');
+  var csTitle = document.getElementById('lp-cs-title');
+  var csSub = document.getElementById('lp-cs-sub');
+  var csActionBtn = document.getElementById('lp-cs-interested');
+  var csInterested = false;
+
+  function resetComingSoonModal() {
+    csInterested = false;
+    if (csEyebrow) csEyebrow.hidden = false;
+    if (csTitle) csTitle.textContent = 'Launching Soon.';
+    if (csSub) {
+      csSub.textContent = 'Your personalized PACE Dashboard is getting ready. Stay Tuned!';
+    }
+    if (csActionBtn) csActionBtn.textContent = 'Interested';
+  }
+
+  function openComingSoonModal() {
+    if (!csOverlay) return;
+    resetComingSoonModal();
+    csOverlay.hidden = false;
+    requestAnimationFrame(function () {
+      csOverlay.classList.add('is-open');
+    });
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeComingSoonModal() {
+    if (!csOverlay) return;
+    csOverlay.classList.remove('is-open');
+    document.body.style.overflow = '';
+    setTimeout(function () {
+      if (!csOverlay.classList.contains('is-open')) {
+        csOverlay.hidden = true;
+        resetComingSoonModal();
+      }
+    }, 220);
+  }
+
+  var csCloseBtn = document.getElementById('lp-cs-close');
+  if (csCloseBtn) csCloseBtn.addEventListener('click', closeComingSoonModal);
+  if (csActionBtn) {
+    csActionBtn.addEventListener('click', function () {
+      if (csInterested) {
+        closeComingSoonModal();
+        return;
+      }
+      csInterested = true;
+      if (csEyebrow) csEyebrow.hidden = true;
+      if (csTitle) csTitle.textContent = 'Thanks for your interest!';
+      if (csSub) {
+        csSub.textContent =
+          "We'll notify you when your personalised dashboard is Live.";
+      }
+      csActionBtn.textContent = 'OK';
+    });
+  }
+
+  if (csOverlay) {
+    csOverlay.addEventListener('click', function (e) {
+      if (e.target === csOverlay) closeComingSoonModal();
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && csOverlay && csOverlay.classList.contains('is-open')) {
+      closeComingSoonModal();
+    }
+  });
+
+  function goToDashboard() {
+    // Only route straight to /dashboard if this browser already has a
+    // verified PAID session. Otherwise authenticate via SSO first — the
+    // backend decides PAID vs UNPAID, never the client.
+    var user = typeof getPaceUser === 'function' ? getPaceUser() : null;
+    if (isLoggedIn() && user && user.hasDashboardAccess) {
+      window.top.location.replace('/dashboard');
+      return;
+    }
+    if (isLoggedIn() && user && !user.hasDashboardAccess) {
+      var dest = user.wrongCohort
+        ? '/payment?reason=wrong-cohort'
+        : user.userExists
+          ? '/payment'
+          : '/no-access';
+      window.top.location.replace(dest);
+      return;
+    }
+    window.top.location.href = SSO_URL;
+  }
+
+  function applyLoginLinks() {
+    document.querySelectorAll('[data-lp-login]').forEach(function (el) {
+      el.textContent = 'Go to Dashboard';
+      el.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        goToDashboard();
+      });
+    });
+  }
+  applyLoginLinks();
+
+  /* ── Success stories carousel ── */
+  var storiesTrack = document.getElementById('lp-stories-track');
+  if (storiesTrack) {
+    function formatCtc(raw) {
+      var n = Number(String(raw).replace(/,/g, ''));
+      if (!Number.isFinite(n)) return String(raw);
+      if (n >= 1000) return '₹' + n.toLocaleString('en-IN');
+      return n + ' LPA';
+    }
+
+    function shorten(text, max) {
+      var t = String(text || '').replace(/\s+/g, ' ').trim();
+      if (t.length <= max) return t;
+      return t.slice(0, max).replace(/\s+\S*$/, '') + '…';
+    }
+
+    function escHtml(text) {
+      return String(text || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    var stories = [
+      {
+        name: 'Rock Jason Bandugula',
+        company: 'FedEx ACC',
+        role: 'Software Engineer',
+        ctc: '8',
+        photo: '/images/rock-jason-bandugula.png',
+        journey:
+          'I started my learning journey in my 2nd year and focused on completing concepts step by step. Managing college and learning together was challenging, especially during exams and placements. I faced difficulties in expressing answers clearly in interviews despite knowing the concepts. I improved by working consistently on projects and focusing on how I present my skills.',
+      },
+      {
+        name: 'K Sai Karthikeya',
+        company: 'FedEx ACC',
+        role: 'Software Engineer',
+        ctc: '8',
+        photo: '/images/k-sai-karthikeya.png',
+        journey:
+          'I started my learning journey early and stayed mostly consistent, though maintaining consistency was sometimes challenging during exams. Whenever I felt I forgot concepts, I revised using cheat sheets and continued learning. Advanced topics like DSA and React took more effort, but I kept practicing regularly.',
+      },
+      {
+        name: 'Gonuguntla Yaswanth Sai',
+        company: 'Nablon AI',
+        role: 'AI/ML Engineer',
+        ctc: '10',
+        photo: '/images/gonuguntla-yaswanth-sai.png',
+        journey:
+          'I started learning alongside my college from the end of my first year by dedicating 1–2 hours daily. I completed full stack early and then focused on DSA and AI/ML. I wasn’t getting shortlisted for AI roles initially, but I stayed consistent, balanced development and DSA, and kept improving step by step.',
+      },
+      {
+        name: 'Nagaraju Kanigiri',
+        company: 'WebMD',
+        role: 'Software Development',
+        ctc: '7.3',
+        photo: '/images/nagaraju-kanigiri.png',
+        journey:
+          'I joined in my 2nd year and consistently spent 1 hour every day learning. The skills I gained helped me secure a Frontend internship, followed by a 10-month internship at Nokia. After the Offline Placement Assessment, I cleared Technical, HR, and AI rounds to secure a placement at WebMD.',
+      },
+      {
+        name: 'Rishitha Lingutla',
+        company: 'Emergent Labs',
+        role: 'AI Product Experience Specialist',
+        ctc: '8',
+        photo: '/images/rishitha-lingutla.png',
+        journey:
+          'I started my B.Tech with zero coding knowledge and felt inferior seeing others already skilled. Through NxtWave, I learned coding from scratch and gradually became one of the top students in my class. During placements, I faced multiple rejections and realized I needed to improve more, so I focused on revision, projects, and consistent practice. Despite ups and downs, I stayed consistent and finally achieved my goal.',
+      },
+      {
+        name: 'Akhil Kumar Jinukuntla',
+        company: 'Emergent Labs',
+        role: 'AI Product Experience Specialist',
+        ctc: '8',
+        photo: '/images/akhil-kumar-jinukuntla.png',
+        journey:
+          "I started preparing seriously in my final year and kept improving through every assessment attempt. Initially, clearing rounds wasn't easy, but I stayed consistent and learned from each experience. Repeated practice helped me perform better in assessments and interviews. The support resources and guidance throughout the journey helped me stay on track.",
+      },
+      {
+        name: 'Vyshnavi Prasad Chowdary Sandireddy',
+        company: 'Emergent Labs',
+        role: 'AI Product Experience Specialist',
+        ctc: '8',
+        photo: '/images/vyshnavi-prasad-chowdary-sandireddy.png',
+        journey:
+          "I started learning web development through NxtWave because my college curriculum didn't cover frontend or web development. The structured learning path, hands-on practice, and DSA preparation helped me improve my technical skills. My biggest challenge was communication, especially for interviews where interaction mattered more than technical questions. I worked on it using the English communication modules and stayed consistent with my learning throughout the journey.",
+      },
+      {
+        name: 'L V S Janaki Rama Raju Kanumuri',
+        company: 'Kotak',
+        role: 'SDE',
+        ctc: '10',
+        photo: '/images/l-v-s-janaki-rama-raju-kanumuri.png',
+        journey:
+          'I started preparing from my first year by building my programming fundamentals and later focused on DSA consistently with daily practice. I realized my resume wasn\u2019t strong enough, so I improved it and started learning core subjects like OS, DBMS, System Design, React, and Node.js. Staying consistent with coding and continuous upskilling helped me perform confidently in the interviews.',
+      },
+      {
+        name: 'Gajula Sainath',
+        company: 'MoEngage',
+        role: 'Implementation Analyst',
+        ctc: '10',
+        photo: '/images/gajula-sainath.png',
+        journey:
+          'I started learning with NxtWave right after 12th and stayed disciplined throughout my journey. Although I had distractions and started with zero coding knowledge, I focused on building strong fundamentals and stayed consistent every day. I kept improving my communication, projects, and technical skills, which helped me confidently clear multiple interview rounds.',
+      },
+      {
+        name: 'Duppala Venkatesh',
+        company: 'Kotak',
+        role: 'SDE - 1',
+        ctc: '10',
+        photo: '/images/duppala-venkatesh.png',
+        journey:
+          'I stayed consistent with my preparation, solved around 400 DSA problems, and gained hands-on experience through a startup internship. Even after missing some opportunities, I kept preparing and improving my technical skills. My persistence eventually helped me secure a better product-based opportunity.',
+      },
+    ];
+
+    function storyInitials(name) {
+      return String(name || '')
+        .split(/\s+/)
+        .filter(Boolean)
+        .map(function (part) {
+          return part.charAt(0);
+        })
+        .join('')
+        .slice(0, 2)
+        .toUpperCase() || '?';
+    }
+
+    storiesTrack.innerHTML = stories
+      .map(function (s) {
+        var avatar = s.photo
+          ? '<img class="lp-story-avatar-img" src="' +
+            s.photo +
+            '" alt="' +
+            escHtml(s.name) +
+            '" width="48" height="48" loading="lazy" />'
+          : '<span class="lp-story-avatar-fallback" aria-hidden="true">' +
+            storyInitials(s.name) +
+            '</span>';
+        return (
+          '<article class="lp-story-card" tabindex="0" data-name="' +
+          escHtml(s.name) +
+          '" data-role="' +
+          escHtml(s.role) +
+          '" data-company="' +
+          escHtml(s.company) +
+          '" data-ctc="' +
+          escHtml(formatCtc(s.ctc)) +
+          '" data-journey="' +
+          escHtml(s.journey) +
+          '">' +
+          '<div class="lp-story-card-top">' +
+          '<div class="lp-story-person">' +
+          '<div class="lp-story-avatar">' +
+          avatar +
+          '</div>' +
+          '<div class="lp-story-id">' +
+          '<strong>' +
+          escHtml(s.name) +
+          '</strong>' +
+          '<span>' +
+          escHtml(s.role) +
+          '</span>' +
+          '<span class="lp-story-co">' +
+          escHtml(s.company) +
+          '</span>' +
+          '</div></div></div>' +
+          '<p class="lp-story-body">' +
+          escHtml(shorten(s.journey, 160)) +
+          ' <button type="button" class="lp-story-more" data-story-more>…more</button>' +
+          '</p>' +
+          '<div class="lp-story-foot">' +
+          '<span class="lp-story-pkg">' +
+          escHtml(formatCtc(s.ctc)) +
+          '</span>' +
+          '</div>' +
+          '</article>'
+        );
+      })
+      .join('');
+
+    /* Duplicate cards for seamless infinite horizontal scroll */
+    storiesTrack.innerHTML = storiesTrack.innerHTML + storiesTrack.innerHTML;
+
+    var storyPopupRoot = document.createElement('div');
+    storyPopupRoot.className = 'lp-story-popup-root';
+    storyPopupRoot.hidden = true;
+    storyPopupRoot.innerHTML =
+      '<div class="lp-story-popup-backdrop" data-story-popup-close></div>' +
+      '<div class="lp-story-popup" role="dialog" aria-label="Student journey">' +
+      '<p class="lp-story-popup-kicker">Their journey</p>' +
+      '<strong class="lp-story-popup-name"></strong>' +
+      '<p class="lp-story-popup-meta"></p>' +
+      '<p class="lp-story-popup-body"></p>' +
+      '<span class="lp-story-popup-pkg"></span>' +
+      '</div>';
+    document.body.appendChild(storyPopupRoot);
+
+    var storyPopup = storyPopupRoot.querySelector('.lp-story-popup');
+    var popupName = storyPopupRoot.querySelector('.lp-story-popup-name');
+    var popupMeta = storyPopupRoot.querySelector('.lp-story-popup-meta');
+    var popupBody = storyPopupRoot.querySelector('.lp-story-popup-body');
+    var popupPkg = storyPopupRoot.querySelector('.lp-story-popup-pkg');
+    var activeStoryCard = null;
+
+    function hideStoryPopup() {
+      storyPopupRoot.hidden = true;
+      activeStoryCard = null;
+    }
+
+    function showStoryPopup(card) {
+      if (!card) return;
+      activeStoryCard = card;
+      if (popupName) popupName.textContent = card.getAttribute('data-name') || '';
+      if (popupMeta) {
+        var role = card.getAttribute('data-role') || '';
+        var company = card.getAttribute('data-company') || '';
+        popupMeta.textContent = [role, company].filter(Boolean).join(' · ');
+      }
+      if (popupBody) popupBody.textContent = card.getAttribute('data-journey') || '';
+      if (popupPkg) popupPkg.textContent = card.getAttribute('data-ctc') || '';
+      storyPopupRoot.hidden = false;
+      pauseStoriesAuto();
+    }
+
+    storiesTrack.addEventListener('click', function (e) {
+      var moreBtn = e.target.closest('[data-story-more]');
+      var card = e.target.closest('.lp-story-card');
+      if (!card || !storiesTrack.contains(card)) return;
+      if (moreBtn || e.target === card || card.contains(e.target)) {
+        e.preventDefault();
+        showStoryPopup(card);
+      }
+    });
+    storiesTrack.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var card = e.target.closest('.lp-story-card');
+      if (!card || !storiesTrack.contains(card)) return;
+      e.preventDefault();
+      showStoryPopup(card);
+    });
+    storyPopupRoot.addEventListener('click', function (e) {
+      if (e.target && e.target.hasAttribute('data-story-popup-close')) {
+        hideStoryPopup();
+        resumeStoriesAuto();
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !storyPopupRoot.hidden) {
+        hideStoryPopup();
+        resumeStoriesAuto();
+      }
+    });
+
+    var prevBtn = document.getElementById('lp-stories-prev');
+    var nextBtn = document.getElementById('lp-stories-next');
+    var storiesWrap = storiesTrack.closest('.lp-stories-carousel-wrap');
+    var storiesPaused = false;
+    var storiesLoopWidth = 0;
+    var storiesAcc = 0;
+    var reduceMotion =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function measureStoriesLoop() {
+      storiesLoopWidth = storiesTrack.scrollWidth / 2;
+    }
+    measureStoriesLoop();
+    window.addEventListener('resize', measureStoriesLoop);
+
+    function scrollStories(dir) {
+      hideStoryPopup();
+      resumeStoriesAuto();
+      var amount = Math.min(340, storiesTrack.clientWidth * 0.85);
+      storiesTrack.scrollLeft += dir * amount;
+      if (storiesLoopWidth > 0 && storiesTrack.scrollLeft >= storiesLoopWidth) {
+        storiesTrack.scrollLeft -= storiesLoopWidth;
+      }
+      if (storiesTrack.scrollLeft < 0) {
+        storiesTrack.scrollLeft += storiesLoopWidth;
+      }
+    }
+    if (prevBtn) prevBtn.addEventListener('click', function () { scrollStories(-1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { scrollStories(1); });
+
+    function storiesAutoFrame() {
+      if (!storiesPaused && !reduceMotion && storiesLoopWidth > 0) {
+        storiesAcc += 0.9;
+        if (storiesAcc >= 1) {
+          var step = Math.floor(storiesAcc);
+          storiesAcc -= step;
+          storiesTrack.scrollLeft += step;
+          if (storiesTrack.scrollLeft >= storiesLoopWidth) {
+            storiesTrack.scrollLeft -= storiesLoopWidth;
+          }
+        }
+      }
+      window.requestAnimationFrame(storiesAutoFrame);
+    }
+    if (!reduceMotion) {
+      window.requestAnimationFrame(storiesAutoFrame);
+    }
+
+    function pauseStoriesAuto() {
+      storiesPaused = true;
+      if (storiesWrap) storiesWrap.classList.add('is-hovering');
+    }
+
+    function resumeStoriesAuto() {
+      if (!storyPopupRoot.hidden) return;
+      storiesPaused = false;
+      if (storiesWrap) storiesWrap.classList.remove('is-hovering');
+    }
+
+    if (storiesWrap) {
+      storiesWrap.addEventListener('mouseenter', pauseStoriesAuto);
+      storiesWrap.addEventListener('mouseleave', function (e) {
+        if (e.relatedTarget && storyPopupRoot.contains(e.relatedTarget)) return;
+        resumeStoriesAuto();
+      });
+      storiesWrap.addEventListener('focusin', pauseStoriesAuto);
+      storiesWrap.addEventListener('focusout', function (e) {
+        if (!storiesWrap.contains(e.relatedTarget) && !storyPopupRoot.contains(e.relatedTarget)) {
+          resumeStoriesAuto();
+        }
+      });
+    }
+
+    storiesTrack.addEventListener(
+      'wheel',
+      function (e) {
+        if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+        if (!storiesWrap || !storiesWrap.classList.contains('is-hovering')) return;
+        e.preventDefault();
+        hideStoryPopup();
+        storiesTrack.scrollLeft += e.deltaY;
+        if (storiesLoopWidth > 0) {
+          if (storiesTrack.scrollLeft >= storiesLoopWidth) {
+            storiesTrack.scrollLeft -= storiesLoopWidth;
+          } else if (storiesTrack.scrollLeft < 0) {
+            storiesTrack.scrollLeft += storiesLoopWidth;
+          }
+        }
+      },
+      { passive: false }
+    );
+
+    storiesTrack.addEventListener(
+      'touchstart',
+      function () {
+        pauseStoriesAuto();
+      },
+      { passive: true }
+    );
+    storiesTrack.addEventListener(
+      'touchend',
+      function () {
+        window.setTimeout(resumeStoriesAuto, 1800);
+      },
+      { passive: true }
+    );
+  }
+
+  /* ── FAQs ── */
+  var faqList = document.getElementById('lp-faq-list');
+  if (faqList) {
+    var faqs = [
+      {
+        q: 'Who is PACE 2027 for?',
+        a: 'PACE is exclusively for eligible 2027 graduates preparing for placements through NxtWave.',
+      },
+      {
+        q: 'What is a competency?',
+        a: 'A competency is a verified skill that companies evaluate during hiring, such as DSA, Frontend, Backend, Aptitude, System Design, and more.',
+      },
+      {
+        q: 'How do I become eligible for more placement opportunities?',
+        a: 'Improve your competencies, complete assessments, verify your skills, build your portfolio, and strengthen your placement readiness through PACE.',
+      },
+      {
+        q: 'Will I still get placement opportunities if I don\'t join PACE?',
+        a: [
+          'Yes. However, PACE provides additional support through competency verification, assessments, fast-track preparation sheets, hiring intelligence, personalized feedback, and mentorship sessions.',
+          'PACE helps improve your chances of succeeding in hiring processes and being recommended for relevant opportunities.',
+          'Without PACE, you\'ll just continue learning and applying for opportunities.',
+        ],
+      },
+    ];
+    faqList.innerHTML = faqs.map(function (f, i) {
+      var body = Array.isArray(f.a)
+        ? f.a.map(function (p) { return '<p>' + p + '</p>'; }).join('')
+        : '<p>' + f.a + '</p>';
+      return (
+        '<details class="lp-faq"' + (i === 0 ? ' open' : '') + '>' +
+        '<summary>' + f.q + '</summary>' +
+        '<div class="lp-faq-body">' + body + '</div>' +
+        '</details>'
+      );
+    }).join('');
+  }
+
+  /* ── Reveal on scroll ── */
+  var revealEls = document.querySelectorAll(
+    '.lp-section-head, .lp-roadmap-head, .lp-road-card, .lp-checklist-head, .lp-check-card, .lp-feature, .lp-split-copy, .lp-shot, .lp-elig-preview, .lp-elig-copy, .lp-guide-copy, .lp-event-stack, .lp-stories-head, .lp-story-card, .lp-faq'
+  );
+  revealEls.forEach(function (el) { el.classList.add('lp-reveal'); });
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+  }
+
+  var nav = document.getElementById('lp-nav');
+  var menuBtn = document.getElementById('lp-menu-btn');
+  var navOverlay = document.getElementById('lp-nav-overlay');
+  function setLandingNavOpen(open) {
+    document.body.classList.toggle('lp-nav-open', open);
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (navOverlay) {
+      navOverlay.hidden = !open;
+      navOverlay.setAttribute('aria-hidden', open ? 'false' : 'true');
+    }
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  if (menuBtn) {
+    menuBtn.addEventListener('click', function () {
+      setLandingNavOpen(!document.body.classList.contains('lp-nav-open'));
+    });
+  }
+  if (navOverlay) {
+    navOverlay.addEventListener('click', function () {
+      setLandingNavOpen(false);
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') setLandingNavOpen(false);
+  });
+
+  var navLinks = document.querySelectorAll('.lp-nav a[href^="#"]');
+  var sections = Array.prototype.slice.call(
+    document.querySelectorAll('.lp-section[id], .lp-hero[id]')
+  );
+  var headerOffset = 64;
+
+  function scrollToSection(id, behavior) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var top = el.getBoundingClientRect().top + window.pageYOffset - headerOffset;
+    window.scrollTo({
+      top: Math.max(0, Math.round(top)),
+      behavior: behavior || 'smooth',
+    });
+  }
+
+  navLinks.forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var href = a.getAttribute('href') || '';
+      if (href.charAt(0) !== '#') return;
+      var id = href.slice(1);
+      if (!document.getElementById(id)) return;
+      e.preventDefault();
+      setLandingNavOpen(false);
+      scrollToSection(id, 'smooth');
+      if (history && history.replaceState) {
+        history.replaceState(null, '', href);
+      } else {
+        location.hash = href;
+      }
+    });
+  });
+
+  if (location.hash) {
+    var hashId = String(location.hash || '').replace('#', '');
+    if (hashId) {
+      window.setTimeout(function () {
+        scrollToSection(hashId, 'auto');
+      }, 0);
+    }
+  }
+
+  function onScroll() {
+    var current = 'top';
+    sections.forEach(function (sec) {
+      var rect = sec.getBoundingClientRect();
+      if (rect.top <= headerOffset + 8 && rect.bottom > headerOffset + 8) {
+        current = sec.id;
+      }
+    });
+    navLinks.forEach(function (a) {
+      var href = a.getAttribute('href') || '';
+      a.classList.toggle('is-active', href === '#' + current);
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  if (typeof renderPaceLogo === 'function') {
+    document.getElementById('lp-logo').innerHTML = renderPaceLogo({
+      href: '#top',
+      compact: true,
+      hideYear: true,
+    });
+    document.getElementById('lp-footer-logo').innerHTML = renderPaceLogo({
+      href: '#top',
+      compact: true,
+      hideYear: true,
+    });
+  }
+
+  /* Logo always returns to the hero, smoothly, from any section */
+  document.querySelectorAll('#lp-logo a, #lp-footer-logo a').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var top = document.getElementById('top');
+      if (!top) return;
+      e.preventDefault();
+      top.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (history.pushState) history.pushState(null, '', '#top');
+    });
+  });
+
+})();
+</script>
+</body>
+</html>

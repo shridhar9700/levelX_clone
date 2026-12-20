@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PACE 2027</title>
+<link rel="stylesheet" href="/pace-brand.css">
+<style>
+  html, body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--pace-font-body, system-ui, sans-serif);
+    background: var(--pace-bg-light, #f5f7fb);
+    color: var(--pace-text-dark, #0f172a);
+  }
+  .boot {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    text-align: center;
+  }
+  .boot p {
+    margin: 0;
+    font-size: 14px;
+    color: #64748b;
+  }
+</style>
+</head>
+<body>
+<div class="boot">
+  <p class="boot-status" id="boot-status">Opening PACE 2027…</p>
+</div>
+<script src="/pace-nav.js"></script>
+<script src="/pace-backend-api.js"></script>
+<script src="/pace-analytics.js"></script>
+<script>
+(function () {
+  function saveSession(session) {
+    var yog = session.yog || 2027;
+    var userId = String(session.userId || session.user_id || '').trim();
+    if (!userId) {
+      userId =
+        typeof paceGetOrCreateAnonymousUserId === 'function'
+          ? paceGetOrCreateAnonymousUserId()
+          : 'anon-' + Date.now();
+    }
+    var name = String(session.name || '').trim();
+    if (!name || name === 'Harika Vavilapalli') name = 'PACE Student';
+    var email = String(session.email || '').trim();
+    if (email === (window.PACE_DEMO_EMAIL || 'student@pace2027.com')) email = '';
+    // hasDashboardAccess/paymentStatus must come straight from the backend
+    // (academy_users_basic_details_for_pocs) — never hardcode true.
+    var hasDashboardAccess = !!session.hasDashboardAccess;
+    var paymentStatus = session.paymentStatus || (hasDashboardAccess ? 'PAID' : 'UNPAID');
+    // userExists tells us whether this person is in our allowlist at all —
+    // absent means the backend has never heard of them (not just unpaid).
+    var userExists = session.userExists !== undefined ? !!session.userExists : hasDashboardAccess;
+    var wrongCohort = !!session.wrongCohort;
+    sessionStorage.setItem(
+      window.PACE_SESSION_KEY || 'pace_user',
+      JSON.stringify({
+        name: name,
+        email: email,
+        userId: userId,
+        level: session.level || 40,
+        badge: session.badge || 'YOG',
+        batch: session.batch || yog + ' YOG',
+        eligibleTier: session.eligibleTier || 'Pro',
+        eligibleRange: session.eligibleRange || '8–12 LPA',
+        yog: yog,
+        paymentStatus: paymentStatus,
+        hasLandingAccess: true,
+        hasDashboardAccess: hasDashboardAccess,
+        userExists: userExists,
+        wrongCohort: wrongCohort,
+      })
+    );
+    sessionStorage.removeItem('rise_user');
+    if (typeof trackPaceLogin === 'function') trackPaceLogin();
+    return { hasDashboardAccess: hasDashboardAccess, userExists: userExists, wrongCohort: wrongCohort };
+  }
+
+  function nextPath() {
+    var p =
+      typeof paceGetUrlSearchParams === 'function'
+        ? paceGetUrlSearchParams()
+        : new URLSearchParams(location.search);
+    var n = p.get('next');
+    if (n && n.startsWith('/') && n.indexOf('login') < 0) return n;
+    return '/';
+  }
+
+  function goLanding() {
+    // No SSO token and no way to verify payment status — send to the
+    // public landing page (which itself routes to SSO on production).
+    if (typeof paceEnsureOpenSession === 'function') paceEnsureOpenSession();
+    window.top.location.replace('/');
+  }
+
+  async function ensurePortfolioForSsoUid(userId) {
+    var id = String(userId || '').trim();
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) {
+      return;
+    }
+    if (typeof fetchStudentPortfolio !== 'function' || typeof saveStudentPortfolioRemote !== 'function') {
+      return;
+    }
+    try {
+      var remote = await fetchStudentPortfolio(id);
+      if (remote) return;
+      await saveStudentPortfolioRemote(id, {
+        githubUrl: '',
+        linkedinUrl: '',
+        portfolioUrl: '',
+        platforms: [
+          { name: 'LeetCode', profileUrl: '' },
+          { name: 'CodeChef', profileUrl: '' },
+          { name: 'Codeforces', profileUrl: '' },
+          { name: 'HackerRank', profileUrl: '' },
+          { name: 'GeeksForGeeks', profileUrl: '' },
+        ],
+        resumes: [],
+        projects: [],
+        contributions: [],
+        badges: [],
+        experiences: [],
+        offers: [],
+      });
+    } catch (e) {}
+  }
+
+  async function finishWithToken(authToken) {
+    document.getElementById('boot-status').textContent = 'Signing you in…';
+    try {
+      var data = await loginPortalAccess({ auth_token: authToken });
+      if (data && data.session) {
+        sessionStorage.setItem('pace_auth_token', authToken);
+        var result = saveSession(data.session);
+        await ensurePortfolioForSsoUid(data.session.userId || data.session.user_id);
+        var dest = result.hasDashboardAccess
+          ? nextPath()
+          : result.wrongCohort
+            ? '/payment?reason=wrong-cohort'
+            : result.userExists
+              ? '/payment'
+              : '/no-access';
+        window.top.location.replace(dest);
+        return;
+      }
+    } catch (e) {}
+    // Couldn't verify SSO/payment status — do not grant dashboard access.
+    goLanding();
+  }
+
+  if (typeof migratePaceSession === 'function') migratePaceSession();
+
+  var params =
+    typeof paceGetUrlSearchParams === 'function'
+      ? paceGetUrlSearchParams()
+      : new URLSearchParams(location.search);
+
+  var authToken = (
+    params.get('auth_token') ||
+    params.get('token') ||
+    params.get('authToken') ||
+    ''
+  ).trim();
+
+  if (authToken) {
+    finishWithToken(authToken);
+    return;
+  }
+
+  // Direct visit to /login with no SSO token — nothing to verify, so this
+  // is never a valid way to reach the dashboard.
+  goLanding();
+})();
+</script>
+</body>
+</html>

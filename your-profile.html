@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/pace-dashboard-gate.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+<title>My Portfolio - PACE 2027</title>
+<link rel="stylesheet" href="/pace-theme.css">
+<link rel="stylesheet" href="/pace-legacy-bridge.css">
+<link rel="stylesheet" href="/pace-pages.css">
+<link rel="stylesheet" href="/pace-profile.css">
+<link rel="stylesheet" href="/pace-competency-certificate.css?v=20260908-badgeimg23">
+<link rel="stylesheet" href="/pace-placement-badges.css?v=20261102-invite6">
+</head>
+<body>
+<div class="pace-app acad-app">
+  <div class="pace-overlay acad-overlay" id="pace-overlay" aria-hidden="true"></div>
+  <aside class="pace-sidebar acad-sidebar" id="pace-sidebar">
+    <div class="pace-brand acad-sidebar-brand" data-logo></div>
+    <a href="/" target="_top" class="pace-home-link acad-home-link">← Back to home</a>
+    <div class="pace-profile acad-profile-card">
+      <span class="pace-profile-badge acad-profile-badge" id="pace-profile-badge">Pro · 8–12 LPA</span>
+    </div>
+    <nav class="pace-nav acad-nav" id="pace-nav" aria-label="Main navigation"></nav>
+    <div class="pace-sb-footer acad-sidebar-footer">PACE 2027 · Batch 2027 YOG</div>
+  </aside>
+  <div class="acad-body">
+    <div class="pace-main acad-main">
+      <div id="prof-root"></div>
+    </div>
+  </div>
+</div>
+
+<script src="/pace-logo.js"></script>
+<script src="/pace-icons.js"></script>
+<script src="/pace-nav.js"></script>
+<script src="/pace-user-progress.js"></script>
+<script src="/pace-backend-api.js"></script>
+<script src="/pace-analytics.js?v=20260922-badge-analytics1"></script>
+<script src="/placement-engine.js"></script>
+<script src="/competency-engine.js?v=20260908-badgeimg17"></script>
+<script src="/competency-v7-patch.js"></script>
+<script src="/pace-competency-certificate.js?v=20260908-badgeimg23"></script>
+<script src="/pace-placement-badges.js?v=20261102-invite6"></script>
+<script src="/pace-user-dashboard.js?v=20260908-badgeimg17"></script>
+<script src="/pace-profile.js"></script>
+<script>
+initPaceShell('your-profile');
+applyPaceProfile();
+initYourProfileShell();
+if (typeof initUserDashboardFromBackend === 'function') {
+  initUserDashboardFromBackend().then(function () {
+    if (typeof applyPaceProfile === 'function') applyPaceProfile();
+  });
+}
+if (typeof initBadgeQualificationsFromBackend === 'function') {
+  initBadgeQualificationsFromBackend();
+}
+</script>
+</body>
+</html>

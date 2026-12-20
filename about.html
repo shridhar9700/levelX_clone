@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/pace-dashboard-gate.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+<title>About · PACE 2027</title>
+<link rel="stylesheet" href="/pace-theme.css">
+<link rel="stylesheet" href="/competency-pages.css">
+<style>
+.pace-faq-list { display: flex; flex-direction: column; gap: 0; }
+.pace-faq-item {
+  border-bottom: 1px solid #e9eaf0;
+  padding: 0;
+}
+.pace-faq-item:first-child { border-top: 1px solid #e9eaf0; }
+.pace-faq-q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1a1a2e;
+  padding: 16px 4px;
+  cursor: pointer;
+  list-style: none;
+  gap: 12px;
+  user-select: none;
+}
+.pace-faq-q::-webkit-details-marker { display: none; }
+.pace-faq-q::after {
+  content: '+';
+  font-size: 20px;
+  font-weight: 400;
+  color: #5548e4;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+.pace-faq-item[open] > .pace-faq-q::after {
+  content: '−';
+}
+.pace-faq-a {
+  padding: 0 4px 16px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #4b5563;
+}
+.pace-faq-a p { margin: 0 0 8px; }
+.pace-faq-a p:last-child { margin: 0; }
+</style>
+</head>
+<body>
+<div class="pace-app acad-app">
+  <div class="pace-overlay acad-overlay" id="pace-overlay"></div>
+  <aside class="pace-sidebar acad-sidebar" id="pace-sidebar">
+    <div class="pace-brand acad-sidebar-brand" data-logo></div>
+    <a href="/" target="_top" class="pace-home-link acad-home-link">← Back to home</a>
+    <div class="pace-profile acad-profile-card">
+      <span class="pace-profile-badge acad-profile-badge" id="pace-profile-badge">YOG</span>
+    </div>
+    <nav class="pace-nav acad-nav" id="pace-nav"></nav>
+    <div class="pace-sb-footer acad-sidebar-footer">PACE 2027 · YOG Batch</div>
+  </aside>
+  <div class="acad-body">
+    <div class="pace-main acad-main">
+      <section class="pace-about-page" aria-labelledby="pace-about-title">
+        <header class="pace-about-page-head">
+          <p class="pace-about-kicker">Student guide</p>
+          <h1 id="pace-about-title">About PACE</h1>
+          <p class="pace-about-page-sub">A quick guide to what you see after login, how competencies work, and how each section helps you get placement-ready.</p>
+        </header>
+        <div class="pace-about-page-body" id="pace-about-page-body"></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script src="/pace-logo.js"></script>
+<script src="/pace-icons.js"></script>
+<script src="/pace-nav.js"></script>
+<script>
+initPaceShell('about');
+applyPaceProfile();
+
+(function () {
+  var root = document.getElementById('pace-about-page-body');
+  if (!root) return;
+  if (typeof renderPaceAboutPageHtml === 'function') {
+    root.innerHTML = renderPaceAboutPageHtml();
+  }
+})();
+</script>
+</body>
+</html>
