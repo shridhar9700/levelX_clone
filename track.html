@@ -1,52 +1,52 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-<script src="/pace-dashboard-gate.js"></script>
+<script src="./pace-dashboard-gate.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-<title>Track · PACE 2027</title>
-<link rel="stylesheet" href="/pace-theme.css">
-<link rel="stylesheet" href="/pace-legacy-bridge.css">
-<link rel="stylesheet" href="/pace-pages.css">
+<title>Track Â· PACE 2027</title>
+<link rel="stylesheet" href="./pace-theme.css">
+<link rel="stylesheet" href="./pace-legacy-bridge.css">
+<link rel="stylesheet" href="./pace-pages.css">
 </head>
 <body>
 
-<script src="/pace-logo.js"></script>
-<script src="/pace-icons.js"></script>
-<script src="/pace-nav.js"></script>
-<script src="/placement-engine.js"></script>
-<script src="/pace-shell.js"></script>
+<script src="./pace-logo.js"></script>
+<script src="./pace-icons.js"></script>
+<script src="./pace-nav.js"></script>
+<script src="./placement-engine.js"></script>
+<script src="./pace-shell.js"></script>
 <aside class="sidebar" style="display:none" aria-hidden="true"></aside>
 <main class="main" id="main"></main>
 
 <script>
 const TRACKS = {
   ai: {
-    icon:'🤖', title:'AI Track',
-    sub:'Build with AI — every shipped project is a step toward AI Innovator.',
+    icon:'ðŸ¤–', title:'AI Track',
+    sub:'Build with AI â€” every shipped project is a step toward AI Innovator.',
     tabs:['Overview','Tiers & Projects','Skills & Resources','Eligible Companies']
   },
   dsa: {
     icon:'</>',title:'DSA Track',
-    sub:'Daily problem-solving discipline · Target: 200 problems shipped.',
+    sub:'Daily problem-solving discipline Â· Target: 200 problems shipped.',
     tabs:['Overview','Question Pool','Practice','Eligible Companies']
   },
   oss: {
-    icon:'⌥', title:'Open Source',
-    sub:'Contribute to real-world projects — issues, PRs, reviews.',
+    icon:'âŒ¥', title:'Open Source',
+    sub:'Contribute to real-world projects â€” issues, PRs, reviews.',
     tabs:['Overview','Contributions','Submissions','Eligible Companies']
   },
   aptitude: {
-    icon:'🎓',title:'Aptitude & GD',
+    icon:'ðŸŽ“',title:'Aptitude & GD',
     sub:'Aptitude, verbal, group discussion & HR prep.',
     tabs:['Schedule','Mock OA','Submissions','Eligible Companies']
   },
   dev: {
-    icon:'⚙', title:'Dev & System Design',
-    sub:'React · Node · MongoDB — ship full-stack projects + design systems.',
+    icon:'âš™', title:'Dev & System Design',
+    sub:'React Â· Node Â· MongoDB â€” ship full-stack projects + design systems.',
     tabs:['Overview','System Design','Submissions','Eligible Companies']
   }
 };
@@ -54,12 +54,12 @@ const TRACKS = {
 const qs = new URLSearchParams(location.search);
 const KEY = qs.get('t') || 'ai';
 const T = TRACKS[KEY] || TRACKS.ai;
-document.title = T.title + ' · PACE 2027';
+document.title = T.title + ' Â· PACE 2027';
 
 wrapPaceMain();
 initPaceShell(KEY);
 
-// ── persistent submit-link state ──
+// â”€â”€ persistent submit-link state â”€â”€
 const STORE_KEY = 'pace_track_subs_v1';
 let SUBS = {};
 try { SUBS = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch(e){}
@@ -74,10 +74,10 @@ window.submitLink = function(id){
 function subCell(id){
   const v = SUBS[id];
   if(v){
-    return `<div class="proj-sub"><a class="sub-link" href="${v.replace(/"/g,'&quot;')}" target="_blank" rel="noopener">✅ Submitted · View ↗</a></div>`;
+    return `<div class="proj-sub"><a class="sub-link" href="${v.replace(/"/g,'&quot;')}" target="_blank" rel="noopener">âœ… Submitted Â· View â†—</a></div>`;
   }
   return `<div class="proj-sub">
-    <input id="inp-${id}" class="sub-input" type="url" placeholder="🔗 Paste submission link" />
+    <input id="inp-${id}" class="sub-input" type="url" placeholder="ðŸ”— Paste submission link" />
     <button class="sub-btn" onclick="submitLink('${id}')">Submit</button>
   </div>`;
 }
@@ -86,14 +86,14 @@ function fileUploadRow(id, label, accept) {
   const v = SUBS[id];
   if (v) {
     if (v.indexOf('uploaded:') === 0) {
-      return `<div class="proj-sub"><span class="sub-link">✅ Uploaded · ${v.replace('uploaded:','')}</span></div>`;
+      return `<div class="proj-sub"><span class="sub-link">âœ… Uploaded Â· ${v.replace('uploaded:','')}</span></div>`;
     }
-    return `<div class="proj-sub"><a class="sub-link" href="${v.replace(/"/g,'&quot;')}" target="_blank" rel="noopener">✅ Uploaded · View ↗</a></div>`;
+    return `<div class="proj-sub"><a class="sub-link" href="${v.replace(/"/g,'&quot;')}" target="_blank" rel="noopener">âœ… Uploaded Â· View â†—</a></div>`;
   }
   return `<div class="proj-sub proj-sub-file">
     <input id="file-${id}" type="file" class="sub-file" accept="${accept || '.pdf,.png,.jpg,.jpeg'}" onchange="uploadTrackFile('${id}')" />
     <span class="muted" style="font-size:11px">or paste certificate / badge URL</span>
-    <input id="inp-${id}" class="sub-input" type="url" placeholder="🔗 Certificate / badge URL" />
+    <input id="inp-${id}" class="sub-input" type="url" placeholder="ðŸ”— Certificate / badge URL" />
     <button class="sub-btn" onclick="submitLink('${id}')">Submit</button>
   </div>`;
 }
@@ -108,7 +108,7 @@ window.uploadTrackFile = function(id) {
 
 function comingSoonHtml(title, desc) {
   return '<div class="card cs-card">' +
-    '<div class="cs-icon">🚧</div>' +
+    '<div class="cs-icon">ðŸš§</div>' +
     '<h3>' + (title || 'Coming Soon') + '</h3>' +
     '<p class="muted">' + (desc || 'This section is being built and will be available shortly.') + '</p>' +
     '</div>';
@@ -134,7 +134,7 @@ function submissionDisplayValue(value) {
     var u = new URL(value);
     return u.hostname + u.pathname.replace(/\/$/, '');
   } catch (e) {
-    return value.length > 48 ? value.slice(0, 45) + '…' : value;
+    return value.length > 48 ? value.slice(0, 45) + 'â€¦' : value;
   }
 }
 
@@ -189,15 +189,15 @@ function allSubmissionsHtml(prefix, opts) {
   });
   var rows;
   if (!items.length) {
-    rows = '<div class="all-sub-empty">No submissions yet — use the forms above to submit your first entry.</div>';
+    rows = '<div class="all-sub-empty">No submissions yet â€” use the forms above to submit your first entry.</div>';
   } else {
     rows = items.map(function (item) {
       var st = submissionStatusMeta(item.status);
       var isUpload = item.value.indexOf('uploaded:') === 0;
       var display = submissionDisplayValue(item.value);
       var linkHtml = isUpload
-        ? '<span class="all-sub-file">📎 ' + display + '</span>'
-        : '<a class="all-sub-link" href="' + item.value.replace(/"/g, '&quot;') + '" target="_blank" rel="noopener">' + display + ' ↗</a>';
+        ? '<span class="all-sub-file">ðŸ“Ž ' + display + '</span>'
+        : '<a class="all-sub-link" href="' + item.value.replace(/"/g, '&quot;') + '" target="_blank" rel="noopener">' + display + ' â†—</a>';
       return (
         '<div class="all-sub-row' + (item.live ? ' all-sub-live' : '') + '">' +
         '<div class="all-sub-main">' +
@@ -215,7 +215,7 @@ function allSubmissionsHtml(prefix, opts) {
   return (
     '<div class="card all-submissions-card">' +
     '<h3>All submissions</h3>' +
-    '<p class="muted">Everything you\'ve submitted on this track — links, PRs, certificates, and project URLs.</p>' +
+    '<p class="muted">Everything you\'ve submitted on this track â€” links, PRs, certificates, and project URLs.</p>' +
     '<div class="all-sub-list">' + rows + '</div>' +
     '</div>'
   );
@@ -240,7 +240,7 @@ function submissionsHtml(prefix, opts) {
         ${subCell(prefix + '|oss-contrib')}
       </div>
       <div class="proj-row">
-        <div class="proj-head"><div class="proj-name">Certificate or badge</div><span class="pill am">GSoC · LFX · Hacktoberfest</span></div>
+        <div class="proj-head"><div class="proj-name">Certificate or badge</div><span class="pill am">GSoC Â· LFX Â· Hacktoberfest</span></div>
         ${fileUploadRow(prefix + '|cert-badge', 'Certificate or badge', '.pdf,.png,.jpg,.jpeg,.webp')}
       </div>
       <div class="proj-row">
@@ -251,19 +251,19 @@ function submissionsHtml(prefix, opts) {
     ${allSubmissionsHtml(prefix, opts)}`;
 }
 
-// ── content renderers per track ──
+// â”€â”€ content renderers per track â”€â”€
 const AI_TIERS = [
-  { key:'explorer',  name:'AI Explorer',  icon:'🔵', projects:[
+  { key:'explorer',  name:'AI Explorer',  icon:'ðŸ”µ', projects:[
     { name:'Prompt Engineering project', pts:150 },
     { name:'AI-powered To-Do App', pts:200 },
     { name:'AI Chatbot', pts:250 }
   ]},
-  { key:'builder',   name:'AI Builder',   icon:'🟡', projects:[
+  { key:'builder',   name:'AI Builder',   icon:'ðŸŸ¡', projects:[
     { name:'RAG Application', pts:350 },
     { name:'AI Resume Analyzer', pts:400 },
     { name:'AI Study Assistant', pts:450 }
   ]},
-  { key:'innovator', name:'AI Innovator', icon:'🟣', projects:[
+  { key:'innovator', name:'AI Innovator', icon:'ðŸŸ£', projects:[
     { name:'Multi-agent system', pts:550 },
     { name:'AI workflow automation', pts:650 },
     { name:'Domain-specific AI solution', pts:750 }
@@ -281,62 +281,62 @@ function aiTierState(){
 }
 
 const AI_COMPANIES = [
-  { name: 'Google', logo: 'G', bg: '#4285F4', pkg: '18 – 24 LPA', skills: ['LLM', 'RAG', 'Python', 'System Design'], eligible: true },
-  { name: 'Microsoft', logo: 'M', bg: '#0078D4', pkg: '16 – 22 LPA', skills: ['Azure AI', 'Copilot', 'Agents', 'C#'], eligible: true },
-  { name: 'Amazon', logo: 'A', bg: '#FF9900', pkg: '14 – 20 LPA', skills: ['Bedrock', 'ML Ops', 'AWS', 'Python'], eligible: true },
-  { name: 'Flipkart', logo: 'F', bg: '#2874F0', pkg: '12 – 16 LPA', skills: ['Recommendations', 'NLP', 'Python'], eligible: false },
-  { name: 'Freshworks', logo: 'Fw', bg: '#1DB954', pkg: '10 – 14 LPA', skills: ['Chatbots', 'Prompt Eng', 'Node.js'], eligible: false },
-  { name: 'Zoho', logo: 'Z', bg: '#E42527', pkg: '8 – 12 LPA', skills: ['AI Apps', 'Full-stack', 'Python'], eligible: false }
+  { name: 'Google', logo: 'G', bg: '#4285F4', pkg: '18 â€“ 24 LPA', skills: ['LLM', 'RAG', 'Python', 'System Design'], eligible: true },
+  { name: 'Microsoft', logo: 'M', bg: '#0078D4', pkg: '16 â€“ 22 LPA', skills: ['Azure AI', 'Copilot', 'Agents', 'C#'], eligible: true },
+  { name: 'Amazon', logo: 'A', bg: '#FF9900', pkg: '14 â€“ 20 LPA', skills: ['Bedrock', 'ML Ops', 'AWS', 'Python'], eligible: true },
+  { name: 'Flipkart', logo: 'F', bg: '#2874F0', pkg: '12 â€“ 16 LPA', skills: ['Recommendations', 'NLP', 'Python'], eligible: false },
+  { name: 'Freshworks', logo: 'Fw', bg: '#1DB954', pkg: '10 â€“ 14 LPA', skills: ['Chatbots', 'Prompt Eng', 'Node.js'], eligible: false },
+  { name: 'Zoho', logo: 'Z', bg: '#E42527', pkg: '8 â€“ 12 LPA', skills: ['AI Apps', 'Full-stack', 'Python'], eligible: false }
 ];
 
 const DSA_COMPANIES = [
-  { name: 'Amazon', logo: 'A', bg: '#FF9900', pkg: '18 – 24 LPA', skills: ['Arrays', 'Graphs', 'DP', 'System Design'], eligible: true },
-  { name: 'Flipkart', logo: 'F', bg: '#2874F0', pkg: '14 – 18 LPA', skills: ['Trees', 'Greedy', 'Java', 'SQL'], eligible: true },
-  { name: 'Goldman Sachs', logo: 'GS', bg: '#003087', pkg: '16 – 22 LPA', skills: ['Math', 'DP', 'C++', 'Quant'], eligible: true },
-  { name: 'PhonePe', logo: 'P', bg: '#5F259F', pkg: '12 – 16 LPA', skills: ['Strings', 'Hashing', 'Kotlin'], eligible: false },
-  { name: 'Swiggy', logo: 'S', bg: '#FC8019', pkg: '10 – 14 LPA', skills: ['Graphs', 'Heaps', 'Java'], eligible: false },
-  { name: 'TCS Digital', logo: 'T', bg: '#0066B3', pkg: '7 – 9 LPA', skills: ['Basics', 'Aptitude', 'Java'], eligible: false }
+  { name: 'Amazon', logo: 'A', bg: '#FF9900', pkg: '18 â€“ 24 LPA', skills: ['Arrays', 'Graphs', 'DP', 'System Design'], eligible: true },
+  { name: 'Flipkart', logo: 'F', bg: '#2874F0', pkg: '14 â€“ 18 LPA', skills: ['Trees', 'Greedy', 'Java', 'SQL'], eligible: true },
+  { name: 'Goldman Sachs', logo: 'GS', bg: '#003087', pkg: '16 â€“ 22 LPA', skills: ['Math', 'DP', 'C++', 'Quant'], eligible: true },
+  { name: 'PhonePe', logo: 'P', bg: '#5F259F', pkg: '12 â€“ 16 LPA', skills: ['Strings', 'Hashing', 'Kotlin'], eligible: false },
+  { name: 'Swiggy', logo: 'S', bg: '#FC8019', pkg: '10 â€“ 14 LPA', skills: ['Graphs', 'Heaps', 'Java'], eligible: false },
+  { name: 'TCS Digital', logo: 'T', bg: '#0066B3', pkg: '7 â€“ 9 LPA', skills: ['Basics', 'Aptitude', 'Java'], eligible: false }
 ];
 
 const OSS_COMPANIES = [
-  { name: 'Google', logo: 'G', bg: '#4285F4', pkg: '20 – 30 LPA', skills: ['GSoC', 'Kubernetes', 'Go', 'OSS'], eligible: true },
-  { name: 'Red Hat', logo: 'RH', bg: '#CC0000', pkg: '18 – 26 LPA', skills: ['Linux', 'OpenShift', 'PRs'], eligible: true },
-  { name: 'Microsoft', logo: 'M', bg: '#0078D4', pkg: '18 – 24 LPA', skills: ['Azure', 'TypeScript', 'OSS'], eligible: true },
-  { name: 'Mozilla', logo: 'Mz', bg: '#FF7139', pkg: '16 – 22 LPA', skills: ['Rust', 'Web', 'LFX'], eligible: false },
-  { name: 'HashiCorp', logo: 'H', bg: '#000', pkg: '20 – 28 LPA', skills: ['Terraform', 'Go', 'DevOps'], eligible: false },
-  { name: 'GitHub', logo: 'GH', bg: '#24292f', pkg: '18 – 25 LPA', skills: ['Actions', 'APIs', 'Community'], eligible: false }
+  { name: 'Google', logo: 'G', bg: '#4285F4', pkg: '20 â€“ 30 LPA', skills: ['GSoC', 'Kubernetes', 'Go', 'OSS'], eligible: true },
+  { name: 'Red Hat', logo: 'RH', bg: '#CC0000', pkg: '18 â€“ 26 LPA', skills: ['Linux', 'OpenShift', 'PRs'], eligible: true },
+  { name: 'Microsoft', logo: 'M', bg: '#0078D4', pkg: '18 â€“ 24 LPA', skills: ['Azure', 'TypeScript', 'OSS'], eligible: true },
+  { name: 'Mozilla', logo: 'Mz', bg: '#FF7139', pkg: '16 â€“ 22 LPA', skills: ['Rust', 'Web', 'LFX'], eligible: false },
+  { name: 'HashiCorp', logo: 'H', bg: '#000', pkg: '20 â€“ 28 LPA', skills: ['Terraform', 'Go', 'DevOps'], eligible: false },
+  { name: 'GitHub', logo: 'GH', bg: '#24292f', pkg: '18 â€“ 25 LPA', skills: ['Actions', 'APIs', 'Community'], eligible: false }
 ];
 
 const APT_COMPANIES = [
-  { name: 'Deloitte', logo: 'D', bg: '#86BC25', pkg: '8 – 12 LPA', skills: ['Aptitude', 'Verbal', 'GD'], eligible: true },
-  { name: 'Accenture', logo: 'Ac', bg: '#A100FF', pkg: '6 – 10 LPA', skills: ['Reasoning', 'HR', 'Communication'], eligible: true },
-  { name: 'Capgemini', logo: 'C', bg: '#0070AD', pkg: '7 – 11 LPA', skills: ['Quant', 'Verbal', 'OA'], eligible: true },
-  { name: 'Infosys', logo: 'I', bg: '#007CC3', pkg: '6 – 9 LPA', skills: ['Aptitude', 'Pseudocode'], eligible: false },
-  { name: 'Wipro', logo: 'W', bg: '#0066B3', pkg: '6 – 8 LPA', skills: ['Verbal', 'GD'], eligible: false },
-  { name: 'Cognizant', logo: 'Cg', bg: '#1A4F8B', pkg: '7 – 10 LPA', skills: ['Mock OA', 'HR'], eligible: false }
+  { name: 'Deloitte', logo: 'D', bg: '#86BC25', pkg: '8 â€“ 12 LPA', skills: ['Aptitude', 'Verbal', 'GD'], eligible: true },
+  { name: 'Accenture', logo: 'Ac', bg: '#A100FF', pkg: '6 â€“ 10 LPA', skills: ['Reasoning', 'HR', 'Communication'], eligible: true },
+  { name: 'Capgemini', logo: 'C', bg: '#0070AD', pkg: '7 â€“ 11 LPA', skills: ['Quant', 'Verbal', 'OA'], eligible: true },
+  { name: 'Infosys', logo: 'I', bg: '#007CC3', pkg: '6 â€“ 9 LPA', skills: ['Aptitude', 'Pseudocode'], eligible: false },
+  { name: 'Wipro', logo: 'W', bg: '#0066B3', pkg: '6 â€“ 8 LPA', skills: ['Verbal', 'GD'], eligible: false },
+  { name: 'Cognizant', logo: 'Cg', bg: '#1A4F8B', pkg: '7 â€“ 10 LPA', skills: ['Mock OA', 'HR'], eligible: false }
 ];
 
 const DEV_COMPANIES = [
-  { name: 'Razorpay', logo: 'R', bg: '#0C2451', pkg: '18 – 28 LPA', skills: ['React', 'Node', 'System Design'], eligible: true },
-  { name: 'Atlassian', logo: 'At', bg: '#0052CC', pkg: '20 – 30 LPA', skills: ['Full-stack', 'APIs', 'MongoDB'], eligible: true },
-  { name: 'Uber', logo: 'U', bg: '#000', pkg: '22 – 35 LPA', skills: ['Microservices', 'React', 'Scale'], eligible: true },
-  { name: 'Freshworks', logo: 'Fw', bg: '#1DB954', pkg: '12 – 18 LPA', skills: ['React', 'SaaS'], eligible: false },
-  { name: 'Zoho', logo: 'Z', bg: '#E42527', pkg: '10 – 14 LPA', skills: ['Full-stack', 'Product'], eligible: false },
-  { name: 'Startups', logo: 'S', bg: '#002EFF', pkg: '8 – 15 LPA', skills: ['MERN', 'Deploy'], eligible: false }
+  { name: 'Razorpay', logo: 'R', bg: '#0C2451', pkg: '18 â€“ 28 LPA', skills: ['React', 'Node', 'System Design'], eligible: true },
+  { name: 'Atlassian', logo: 'At', bg: '#0052CC', pkg: '20 â€“ 30 LPA', skills: ['Full-stack', 'APIs', 'MongoDB'], eligible: true },
+  { name: 'Uber', logo: 'U', bg: '#000', pkg: '22 â€“ 35 LPA', skills: ['Microservices', 'React', 'Scale'], eligible: true },
+  { name: 'Freshworks', logo: 'Fw', bg: '#1DB954', pkg: '12 â€“ 18 LPA', skills: ['React', 'SaaS'], eligible: false },
+  { name: 'Zoho', logo: 'Z', bg: '#E42527', pkg: '10 â€“ 14 LPA', skills: ['Full-stack', 'Product'], eligible: false },
+  { name: 'Startups', logo: 'S', bg: '#002EFF', pkg: '8 â€“ 15 LPA', skills: ['MERN', 'Deploy'], eligible: false }
 ];
 
 const OSS_OFFICIAL = [
-  { name: 'Google Summer of Code', url: 'https://summerofcode.withgoogle.com/', icon: '🌞' },
-  { name: 'LFX Mentorship', url: 'https://lfx.linuxfoundation.org/tools/mentorship/', icon: '🐧' },
-  { name: 'Outreachy', url: 'https://www.outreachy.org/', icon: '🌍' },
-  { name: 'Hacktoberfest', url: 'https://hacktoberfest.com/', icon: '🎃' },
-  { name: 'Season of Docs', url: 'https://developers.google.com/season-of-docs', icon: '📄' }
+  { name: 'Google Summer of Code', url: 'https://summerofcode.withgoogle.com/', icon: 'ðŸŒž' },
+  { name: 'LFX Mentorship', url: 'https://lfx.linuxfoundation.org/tools/mentorship/', icon: 'ðŸ§' },
+  { name: 'Outreachy', url: 'https://www.outreachy.org/', icon: 'ðŸŒ' },
+  { name: 'Hacktoberfest', url: 'https://hacktoberfest.com/', icon: 'ðŸŽƒ' },
+  { name: 'Season of Docs', url: 'https://developers.google.com/season-of-docs', icon: 'ðŸ“„' }
 ];
 
 const OSS_UPCOMING = [
-  { title: 'OSS Kickoff — First PR Walkthrough', date: 'Jul 8, 2026', time: '6:00 PM IST', link: 'https://docs.github.com/en/get-started', tag: 'PACE Live' },
-  { title: 'GSoC 2027 — Application Prep', date: 'Jul 15, 2026', time: '7:00 PM IST', link: 'https://summerofcode.withgoogle.com/', tag: 'Official' },
-  { title: 'LFX Spring Mentorship — Org Selection', date: 'Jul 22, 2026', time: '6:30 PM IST', link: 'https://lfx.linuxfoundation.org/tools/mentorship/', tag: 'Official' },
+  { title: 'OSS Kickoff â€” First PR Walkthrough', date: 'Jul 8, 2026', time: '6:00 PM IST', link: 'https://docs.github.com/en/get-started', tag: 'PACE Live' },
+  { title: 'GSoC 2027 â€” Application Prep', date: 'Jul 15, 2026', time: '7:00 PM IST', link: 'https://summerofcode.withgoogle.com/', tag: 'Official' },
+  { title: 'LFX Spring Mentorship â€” Org Selection', date: 'Jul 22, 2026', time: '6:30 PM IST', link: 'https://lfx.linuxfoundation.org/tools/mentorship/', tag: 'Official' },
   { title: 'Good First Issue Sprint', date: 'Aug 2, 2026', time: '11:00 AM IST', link: 'https://goodfirstissue.dev/', tag: 'PACE Workshop' }
 ];
 
@@ -357,7 +357,7 @@ function eligibleCompaniesHtml(companies) {
         </div>
         <div class="co-tags">
           ${c.skills.map(s => `<span class="co-tag ${c.eligible ? 'unlocked' : ''}">${s}</span>`).join('')}
-          <span class="co-tag ${c.eligible ? 'unlocked' : ''}">${c.eligible ? '✓ Eligible' : '🔒 Level up to unlock'}</span>
+          <span class="co-tag ${c.eligible ? 'unlocked' : ''}">${c.eligible ? 'âœ“ Eligible' : 'ðŸ”’ Level up to unlock'}</span>
         </div>
       </div>`).join('')}
     </div>`;
@@ -373,7 +373,7 @@ function aiOverviewRoadmapHtml(){
   const totalShipped = s.shipped.reduce(function(a,b){ return a + b; }, 0);
   const parts = [];
   AI_TIERS.forEach(function(t, i){
-    if(i > 0) parts.push('<div class="tr-arrow" aria-hidden="true">→</div>');
+    if(i > 0) parts.push('<div class="tr-arrow" aria-hidden="true">â†’</div>');
     const done = s.shipped[i] === 3;
     const unlocked = i <= s.unlockedThrough;
     const cls = done ? 'done' : (unlocked ? 'current' : 'locked');
@@ -381,7 +381,7 @@ function aiOverviewRoadmapHtml(){
     const projs = t.projects.map(function(p, j){
       const submitted = !!SUBS['ai|' + t.key + '|' + j];
       const pts = aiProjectPts(p);
-      const mark = submitted ? '✓' : (unlocked ? '○' : '·');
+      const mark = submitted ? 'âœ“' : (unlocked ? 'â—‹' : 'Â·');
       return '<li class="tr-proj' + (submitted ? ' shipped' : '') + (unlocked ? '' : ' dim') + '">' +
         '<span class="tr-proj-mark">' + mark + '</span>' +
         '<span class="tr-proj-text">' + aiProjectName(p) + '</span>' +
@@ -403,28 +403,28 @@ function aiOverviewRoadmapHtml(){
   });
   return (
     '<div class="tr-hero">' +
-    '<div class="tr-hero-main"><h3>AI Explorer → AI Builder → AI Innovator</h3>' +
-    '<p>Ship <strong>9 projects</strong> across 3 tiers — from prompt engineering to multi-agent systems.</p></div>' +
+    '<div class="tr-hero-main"><h3>AI Explorer â†’ AI Builder â†’ AI Innovator</h3>' +
+    '<p>Ship <strong>9 projects</strong> across 3 tiers â€” from prompt engineering to multi-agent systems.</p></div>' +
     '<div class="tr-hero-stat"><div class="tr-hero-val">' + totalShipped + '<span>/9</span></div>' +
     '<div class="tr-hero-lbl">Projects shipped</div></div></div>' +
-    '<div class="tr-quote">"Don\'t just use AI — build with it. Every project shipped is a step closer to becoming an AI Innovator."</div>' +
+    '<div class="tr-quote">"Don\'t just use AI â€” build with it. Every project shipped is a step closer to becoming an AI Innovator."</div>' +
     '<div class="tr-roadmap">' + parts.join('') + '</div>' +
     '<div class="tr-rule"><span>1</span> Finish all 3 projects in a tier' +
-    '<span class="tr-rule-arrow">→</span><span>2</span> Unlock next tier' +
-    '<span class="tr-rule-arrow">→</span><span>3</span> Earn AI Innovator badge</div>'
+    '<span class="tr-rule-arrow">â†’</span><span>2</span> Unlock next tier' +
+    '<span class="tr-rule-arrow">â†’</span><span>3</span> Earn AI Innovator badge</div>'
   );
 }
 
 function dsaOverviewRoadmapHtml(){
   const phases = [
-    { icon:'🌱', name:'Daily Discipline', sub:'Easy + Medium mix every day', pills:['10 pts Easy','25 pts Medium'], stat:'Consistency wins' },
-    { icon:'📚', name:'Topic Mastery', sub:'Arrays · Trees · Graphs · DP', pills:['Weak topics first','AI recommendations'], stat:'Fill skill gaps' },
-    { icon:'🎯', name:'200 Problems', sub:'Placement-ready volume', pills:['147 solved','53 to go'], stat:'Auto-sync LeetCode' },
-    { icon:'🏆', name:'OA Ready', sub:'Timed mocks & contests', pills:['40 pts Hard','100 pts contest'], stat:'Interview prep' }
+    { icon:'ðŸŒ±', name:'Daily Discipline', sub:'Easy + Medium mix every day', pills:['10 pts Easy','25 pts Medium'], stat:'Consistency wins' },
+    { icon:'ðŸ“š', name:'Topic Mastery', sub:'Arrays Â· Trees Â· Graphs Â· DP', pills:['Weak topics first','AI recommendations'], stat:'Fill skill gaps' },
+    { icon:'ðŸŽ¯', name:'200 Problems', sub:'Placement-ready volume', pills:['147 solved','53 to go'], stat:'Auto-sync LeetCode' },
+    { icon:'ðŸ†', name:'OA Ready', sub:'Timed mocks & contests', pills:['40 pts Hard','100 pts contest'], stat:'Interview prep' }
   ];
   const parts = [];
   phases.forEach(function(p, i){
-    if(i > 0) parts.push('<div class="tr-arrow" aria-hidden="true">→</div>');
+    if(i > 0) parts.push('<div class="tr-arrow" aria-hidden="true">â†’</div>');
     parts.push(
       '<div class="tr-step' + (i === 1 ? ' current' : '') + '">' +
       '<div class="tr-step-num">Phase ' + (i+1) + '</div>' +
@@ -439,27 +439,27 @@ function dsaOverviewRoadmapHtml(){
   });
   return (
     '<div class="tr-hero">' +
-    '<div class="tr-hero-main"><h3>Daily practice → Placement readiness</h3>' +
+    '<div class="tr-hero-main"><h3>Daily practice â†’ Placement readiness</h3>' +
     '<p>Solve a mix of <strong>Easy / Medium / Hard</strong> every day. Target: <strong>200 problems shipped</strong>.</p></div>' +
     '<div class="tr-hero-stat"><div class="tr-hero-val">147<span>/200</span></div>' +
     '<div class="tr-hero-lbl">Problems solved</div></div></div>' +
     '<div class="tr-roadmap">' + parts.join('') + '</div>' +
     '<div class="tr-rule"><span>1</span> Daily problems synced from connectors' +
-    '<span class="tr-rule-arrow">→</span><span>2</span> PACE points increase' +
-    '<span class="tr-rule-arrow">→</span><span>3</span> Unlock higher company tiers</div>'
+    '<span class="tr-rule-arrow">â†’</span><span>2</span> PACE points increase' +
+    '<span class="tr-rule-arrow">â†’</span><span>3</span> Unlock higher company tiers</div>'
   );
 }
 
 function ossOverviewHtml() {
   const importance = [
-    { icon: '🏆', title: 'GSoC & LFX', desc: 'Top-tier open source programs signal production-ready skills to FAANG and product companies.', pkg: '20+ LPA' },
-    { icon: '🔀', title: 'Merged PRs', desc: 'Real merged PRs prove collaboration, code review discipline, and codebase ownership.', pkg: '18+ LPA' },
-    { icon: '📈', title: 'PACE Score Boost', desc: 'Each OSS contribution adds placement points and unlocks Legend tier company eligibility.', pkg: 'Legend unlock' },
-    { icon: '🌐', title: 'Global Visibility', desc: 'Maintainers and recruiters discover you through GitHub — beyond campus placements.', pkg: 'Referral edge' }
+    { icon: 'ðŸ†', title: 'GSoC & LFX', desc: 'Top-tier open source programs signal production-ready skills to FAANG and product companies.', pkg: '20+ LPA' },
+    { icon: 'ðŸ”€', title: 'Merged PRs', desc: 'Real merged PRs prove collaboration, code review discipline, and codebase ownership.', pkg: '18+ LPA' },
+    { icon: 'ðŸ“ˆ', title: 'PACE Score Boost', desc: 'Each OSS contribution adds placement points and unlocks Legend tier company eligibility.', pkg: 'Legend unlock' },
+    { icon: 'ðŸŒ', title: 'Global Visibility', desc: 'Maintainers and recruiters discover you through GitHub â€” beyond campus placements.', pkg: 'Referral edge' }
   ];
   return (
     '<div class="tr-hero">' +
-    '<div class="tr-hero-main"><h3>Open Source → Premium Placements</h3>' +
+    '<div class="tr-hero-main"><h3>Open Source â†’ Premium Placements</h3>' +
     '<p>Strong OSS profiles unlock <strong>20+ LPA</strong> roles at Google, Red Hat, Microsoft and product companies.</p></div>' +
     '<div class="tr-hero-stat"><div class="tr-hero-val">20<span>+ LPA</span></div>' +
     '<div class="tr-hero-lbl">Eligible package tier</div></div></div>' +
@@ -471,12 +471,12 @@ function ossOverviewHtml() {
     }).join('') +
     '</div>' +
     '<div class="card"><h3>Upcoming OSS Contributions & Sessions</h3>' +
-    '<p class="muted" style="margin-bottom:14px">Join live walkthroughs and prep for official programs — materials linked below.</p>' +
+    '<p class="muted" style="margin-bottom:14px">Join live walkthroughs and prep for official programs â€” materials linked below.</p>' +
     '<table class="tbl"><thead><tr><th>Session</th><th>Date</th><th>Time</th><th>Materials</th></tr></thead><tbody>' +
     OSS_UPCOMING.map(function(u) {
       return '<tr><td><b>' + u.title + '</b><br><span class="pill" style="margin-top:4px">' + u.tag + '</span></td>' +
         '<td>' + u.date + '</td><td>' + u.time + '</td>' +
-        '<td><a class="qp-link" href="' + u.link + '" target="_blank" rel="noopener">Open resources ↗</a></td></tr>';
+        '<td><a class="qp-link" href="' + u.link + '" target="_blank" rel="noopener">Open resources â†—</a></td></tr>';
     }).join('') +
     '</tbody></table></div>' +
     '<div class="card"><h3>Official Program Pages</h3>' +
@@ -496,9 +496,9 @@ function aiTiersHtml(){
     const unlocked = i <= s.unlockedThrough;
     const cls = done ? 'done' : (unlocked ? 'current' : 'locked');
     const lock = !unlocked;
-    const stat = done ? `✓ ${s.shipped[i]}/3 shipped · Badge earned`
-              : unlocked ? `⚡ ${s.shipped[i]}/3 projects shipped`
-              : `🔒 Locked · Clear Tier ${i} first`;
+    const stat = done ? `âœ“ ${s.shipped[i]}/3 shipped Â· Badge earned`
+              : unlocked ? `âš¡ ${s.shipped[i]}/3 projects shipped`
+              : `ðŸ”’ Locked Â· Clear Tier ${i} first`;
     const projs = t.projects.map((p,idx) => {
       const id = 'ai|'+t.key+'|'+idx;
       const pts = aiProjectPts(p);
@@ -507,7 +507,7 @@ function aiTiersHtml(){
         ? '<span class="pill gn">+' + pts + ' pts earned</span>'
         : '<span class="pill am">+' + pts + ' pts on ship</span>';
       const sub = lock
-        ? `<div class="proj-sub"><span class="sub-placeholder">🔒 Tier locked · ${pts} pts when unlocked</span></div>`
+        ? `<div class="proj-sub"><span class="sub-placeholder">ðŸ”’ Tier locked Â· ${pts} pts when unlocked</span></div>`
         : subCell(id);
       return `<div class="proj-row">
         <div class="proj-head"><div class="proj-name">${aiProjectName(p)}</div>${ptsPill}</div>
@@ -517,7 +517,7 @@ function aiTiersHtml(){
     return `<div class="tier ${cls}">
       <div class="tier-head">
         <div>
-          <div class="tier-lbl">Tier ${i+1} ${lock?'🔒':''}</div>
+          <div class="tier-lbl">Tier ${i+1} ${lock?'ðŸ”’':''}</div>
           <div class="tier-name">${t.icon} ${t.name}</div>
         </div>
         <div class="tier-stat">${stat}</div>
@@ -541,18 +541,18 @@ function panelsFor(key){
         </div>
         <div class="card">
           <h3>Course Resources</h3>
-          <p>Curated CCBP courses for AI builders — open both in new tabs.</p>
-          <a class="btn-primary" href="#" onclick="window.open('https://learning.ccbp.in/course?c_id=b9811b34-585b-47e0-a0be-65f1081a74f2','_blank');window.open('https://learning.ccbp.in/course?c_id=0ab1a0a2-ddf1-4b96-885a-b065a8db4483','_blank');return false;">📚 Open Course Resources</a>
+          <p>Curated CCBP courses for AI builders â€” open both in new tabs.</p>
+          <a class="btn-primary" href="#" onclick="window.open('https://learning.ccbp.in/course?c_id=b9811b34-585b-47e0-a0be-65f1081a74f2','_blank');window.open('https://learning.ccbp.in/course?c_id=0ab1a0a2-ddf1-4b96-885a-b065a8db4483','_blank');return false;">ðŸ“š Open Course Resources</a>
         </div>`,
       'Eligible Companies': eligibleCompaniesHtml(AI_COMPANIES)
     };
   }
   if(key === 'dsa'){
     const portalProblems = [
-      { platform:'NxtWave Portal', title:'Two Sum — Arrays Fundamentals', diff:'easy', topics:['Arrays','Hash Map'], url:'https://learning.ccbp.in/' },
+      { platform:'NxtWave Portal', title:'Two Sum â€” Arrays Fundamentals', diff:'easy', topics:['Arrays','Hash Map'], url:'https://learning.ccbp.in/' },
       { platform:'NxtWave Portal', title:'Reverse a Linked List', diff:'medium', topics:['Linked Lists','Pointers'], url:'https://learning.ccbp.in/' },
       { platform:'NxtWave Portal', title:'Valid Parentheses', diff:'medium', topics:['Stack','Strings'], url:'https://learning.ccbp.in/' },
-      { platform:'NxtWave Portal', title:'Binary Search — First & Last Position', diff:'medium', topics:['Binary Search','Arrays'], url:'https://learning.ccbp.in/' },
+      { platform:'NxtWave Portal', title:'Binary Search â€” First & Last Position', diff:'medium', topics:['Binary Search','Arrays'], url:'https://learning.ccbp.in/' },
       { platform:'NxtWave Portal', title:'Maximum Subarray (Kadane\'s Algorithm)', diff:'medium', topics:['DP','Arrays'], url:'https://learning.ccbp.in/' },
       { platform:'NxtWave Portal', title:'Number of Islands', diff:'hard', topics:['Graphs','BFS','DFS'], url:'https://learning.ccbp.in/' }
     ];
@@ -572,14 +572,14 @@ function panelsFor(key){
       ${showReason ? `<span class="pill am">${p.reason}</span>` : `<span class="pill">${p.platform||p.date}</span>`}
       <div class="qp-title">${p.title}</div>
       <div>${(p.topics||[]).map(t=>`<span class="qp-tag topic">${t}</span>`).join('')}<span class="qp-tag ${p.diff}">${p.diff}</span></div>
-      ${p.url ? `<a class="qp-link" href="${p.url}" target="_blank" rel="noopener">${portalLink ? 'Open in Portal ↗' : 'Solve ↗'}</a>` : `<span class="muted">${p.solved?'✓ Solved':'○ Unsolved'}</span>`}
+      ${p.url ? `<a class="qp-link" href="${p.url}" target="_blank" rel="noopener">${portalLink ? 'Open in Portal â†—' : 'Solve â†—'}</a>` : `<span class="muted">${p.solved?'âœ“ Solved':'â—‹ Unsolved'}</span>`}
     </div>`;
     return {
       'Overview': dsaOverviewRoadmapHtml(),
       'Question Pool': `
         <div class="card">
           <h3>Problems from your NxtWave Learning Portal</h3>
-          <p class="muted" style="margin-bottom:14px">Assigned practice from your CCBP courses — open each problem on the learning portal.</p>
+          <p class="muted" style="margin-bottom:14px">Assigned practice from your CCBP courses â€” open each problem on the learning portal.</p>
           <div class="qp-grid">${portalProblems.map(p=>qpCard(p, false, true)).join('')}</div>
         </div>
         <div class="card">
@@ -588,7 +588,7 @@ function panelsFor(key){
           <div class="qp-grid">${aiRec.map(p=>qpCard(p,true)).join('')}</div>
         </div>
         <div class="card">
-          <h3>Recent Questions — Last 7 Days</h3>
+          <h3>Recent Questions â€” Last 7 Days</h3>
           <div class="qp-grid">${recent.map(p=>qpCard(p)).join('')}</div>
         </div>
         <div class="card">
@@ -608,7 +608,7 @@ function panelsFor(key){
         <div class="card">
           <h3>Streak tracker</h3>
           <div class="stat-grid">
-            <div class="stat-box"><div class="l">Current streak</div><div class="v">12 🔥</div><div class="s">days</div></div>
+            <div class="stat-box"><div class="l">Current streak</div><div class="v">12 ðŸ”¥</div><div class="s">days</div></div>
             <div class="stat-box"><div class="l">Longest streak</div><div class="v">21</div><div class="s">days</div></div>
             <div class="stat-box"><div class="l">Solved this week</div><div class="v">18</div><div class="s">problems</div></div>
             <div class="stat-box"><div class="l">Total solved</div><div class="v">147</div><div class="s">/ 200 goal</div></div>
@@ -643,28 +643,28 @@ function panelsFor(key){
   if(key === 'aptitude'){
     const scheduleSessions = [
       {
-        icon: '🧮',
+        icon: 'ðŸ§®',
         track: 'Aptitude',
         cadence: 'Bi-weekly',
-        next: 'Mon · 7:00 PM',
+        next: 'Mon Â· 7:00 PM',
         duration: '90 min',
         mode: 'Live + practice set',
         skills: ['Quantitative', 'Logic', 'Data Interpretation', 'Number Systems', 'Percentages', 'Time & Work']
       },
       {
-        icon: '🗣️',
+        icon: 'ðŸ—£ï¸',
         track: 'Verbal Ability',
         cadence: 'Bi-weekly',
-        next: 'Wed · 7:00 PM',
+        next: 'Wed Â· 7:00 PM',
         duration: '60 min',
         mode: 'Live + vocab drill',
         skills: ['Reading Comprehension', 'Vocabulary', 'Grammar', 'Para Jumbles', 'Critical Reasoning']
       },
       {
-        icon: '👥',
+        icon: 'ðŸ‘¥',
         track: 'Group Discussion',
         cadence: 'Bi-weekly',
-        next: 'Sat · 11:00 AM',
+        next: 'Sat Â· 11:00 AM',
         duration: '45 min',
         mode: 'Mock GD round',
         skills: ['Communication', 'Current Affairs', 'Leadership', 'Teamwork', 'Structured Thinking']
@@ -688,7 +688,7 @@ function panelsFor(key){
         '<div class="apt-when-block"><span class="apt-when-lbl">Duration</span><span class="apt-when-val">' + s.duration + '</span></div>' +
         '</div>' +
         '<div class="apt-skills-wrap"><span class="apt-skills-lbl">Skills covered</span><div class="apt-skill-row">' + skillTags + '</div></div>' +
-        '<a class="apt-session-cta" href="https://learning.ccbp.in/" target="_blank" rel="noopener">Open session on Portal ↗</a>' +
+        '<a class="apt-session-cta" href="https://learning.ccbp.in/" target="_blank" rel="noopener">Open session on Portal â†—</a>' +
         '</article>'
       );
     }).join('');
@@ -698,13 +698,13 @@ function panelsFor(key){
           <div class="apt-schedule-head">
             <div>
               <h3>Bi-weekly schedule</h3>
-              <p class="muted" style="margin:8px 0 0;line-height:1.55">Live aptitude, verbal, and GD sessions — every two weeks with focused skill practice.</p>
+              <p class="muted" style="margin:8px 0 0;line-height:1.55">Live aptitude, verbal, and GD sessions â€” every two weeks with focused skill practice.</p>
             </div>
-            <span class="apt-schedule-pill">3 tracks · Every 2 weeks</span>
+            <span class="apt-schedule-pill">3 tracks Â· Every 2 weeks</span>
           </div>
           <div class="apt-schedule-grid">${scheduleCardsHtml}</div>
         </div>`,
-      'Mock OA': comingSoonHtml('Mock OA — Coming Soon', 'Aptitude & GD mock online assessments with timed sections, accuracy tracking, and OA-style scoring will launch here soon.'),
+      'Mock OA': comingSoonHtml('Mock OA â€” Coming Soon', 'Aptitude & GD mock online assessments with timed sections, accuracy tracking, and OA-style scoring will launch here soon.'),
       'Submissions': submissionsHtml('aptitude', { projectPts: 100 }),
       'Eligible Companies': eligibleCompaniesHtml(APT_COMPANIES)
     };
@@ -714,13 +714,13 @@ function panelsFor(key){
       'Overview': `
         <div class="card">
           <h3>Stack & Goal</h3>
-          <p>You'll build full-stack products on <b>React · Node · MongoDB</b>. The track is structured around shipping three deployments — frontend, backend, and a complete full-stack product.</p>
+          <p>You'll build full-stack products on <b>React Â· Node Â· MongoDB</b>. The track is structured around shipping three deployments â€” frontend, backend, and a complete full-stack product.</p>
           <div class="skill-row">
             ${['React','Node.js','Express','MongoDB','REST APIs','Deployment'].map(s=>`<span class="pill">${s}</span>`).join('')}
           </div>
         </div>
         ${devProjectsOverviewHtml()}`,
-      'System Design': comingSoonHtml('System Design — Coming Soon', 'Weekly design problems, walkthroughs, and peer-reviewed design doc submissions are on the way.'),
+      'System Design': comingSoonHtml('System Design â€” Coming Soon', 'Weekly design problems, walkthroughs, and peer-reviewed design doc submissions are on the way.'),
       'Submissions': submissionsHtml('dev', { projectPts: 350 }),
       'Eligible Companies': eligibleCompaniesHtml(DEV_COMPANIES)
     };
@@ -770,7 +770,7 @@ function devProjectsOverviewHtml() {
       '<div class="dev-proj-skills">' + skillTags + '</div>' +
       '<div class="dev-proj-foot">' +
       '<span class="dev-proj-pts pace-reward-pill">+' + p.pts + ' pts</span>' +
-      '<a class="dev-proj-link" href="' + p.url + '" target="_blank" rel="noopener">View project ↗</a>' +
+      '<a class="dev-proj-link" href="' + p.url + '" target="_blank" rel="noopener">View project â†—</a>' +
       '</div></article>'
     );
   }).join('');
@@ -778,7 +778,7 @@ function devProjectsOverviewHtml() {
     '<div class="card dev-projects-wrap">' +
     '<div class="dev-projects-head">' +
     '<div><h3>Projects added</h3>' +
-    '<p class="muted" style="margin:8px 0 0;line-height:1.55">Your shipped full-stack work — each project earns PACE points when reviewed.</p></div>' +
+    '<p class="muted" style="margin:8px 0 0;line-height:1.55">Your shipped full-stack work â€” each project earns PACE points when reviewed.</p></div>' +
     '<button type="button" class="dev-add-project-btn" onclick="setTab(\'Submissions\')">+ Add a new project</button>' +
     '</div>' +
     '<div class="dev-projects-grid">' + cards +
@@ -808,3 +808,4 @@ renderCurrent();
 </script>
 </body>
 </html>
+

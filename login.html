@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PACE 2027</title>
-<link rel="stylesheet" href="/pace-brand.css">
+<link rel="stylesheet" href="./pace-brand.css">
 <style>
   html, body {
     margin: 0;
@@ -29,11 +29,11 @@
 </head>
 <body>
 <div class="boot">
-  <p class="boot-status" id="boot-status">Opening PACE 2027…</p>
+  <p class="boot-status" id="boot-status">Opening PACE 2027â€¦</p>
 </div>
-<script src="/pace-nav.js"></script>
-<script src="/pace-backend-api.js"></script>
-<script src="/pace-analytics.js"></script>
+<script src="./pace-nav.js"></script>
+<script src="./pace-backend-api.js"></script>
+<script src="./pace-analytics.js"></script>
 <script>
 (function () {
   function saveSession(session) {
@@ -50,10 +50,10 @@
     var email = String(session.email || '').trim();
     if (email === (window.PACE_DEMO_EMAIL || 'student@pace2027.com')) email = '';
     // hasDashboardAccess/paymentStatus must come straight from the backend
-    // (academy_users_basic_details_for_pocs) — never hardcode true.
+    // (academy_users_basic_details_for_pocs) â€” never hardcode true.
     var hasDashboardAccess = !!session.hasDashboardAccess;
     var paymentStatus = session.paymentStatus || (hasDashboardAccess ? 'PAID' : 'UNPAID');
-    // userExists tells us whether this person is in our allowlist at all —
+    // userExists tells us whether this person is in our allowlist at all â€”
     // absent means the backend has never heard of them (not just unpaid).
     var userExists = session.userExists !== undefined ? !!session.userExists : hasDashboardAccess;
     var wrongCohort = !!session.wrongCohort;
@@ -67,7 +67,7 @@
         badge: session.badge || 'YOG',
         batch: session.batch || yog + ' YOG',
         eligibleTier: session.eligibleTier || 'Pro',
-        eligibleRange: session.eligibleRange || '8–12 LPA',
+        eligibleRange: session.eligibleRange || '8â€“12 LPA',
         yog: yog,
         paymentStatus: paymentStatus,
         hasLandingAccess: true,
@@ -92,7 +92,7 @@
   }
 
   function goLanding() {
-    // No SSO token and no way to verify payment status — send to the
+    // No SSO token and no way to verify payment status â€” send to the
     // public landing page (which itself routes to SSO on production).
     if (typeof paceEnsureOpenSession === 'function') paceEnsureOpenSession();
     window.top.location.replace('/');
@@ -131,7 +131,7 @@
   }
 
   async function finishWithToken(authToken) {
-    document.getElementById('boot-status').textContent = 'Signing you in…';
+    document.getElementById('boot-status').textContent = 'Signing you inâ€¦';
     try {
       var data = await loginPortalAccess({ auth_token: authToken });
       if (data && data.session) {
@@ -149,7 +149,7 @@
         return;
       }
     } catch (e) {}
-    // Couldn't verify SSO/payment status — do not grant dashboard access.
+    // Couldn't verify SSO/payment status â€” do not grant dashboard access.
     goLanding();
   }
 
@@ -172,10 +172,11 @@
     return;
   }
 
-  // Direct visit to /login with no SSO token — nothing to verify, so this
+  // Direct visit to /login with no SSO token â€” nothing to verify, so this
   // is never a valid way to reach the dashboard.
   goLanding();
 })();
 </script>
 </body>
 </html>
+

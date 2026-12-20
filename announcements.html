@@ -1,35 +1,35 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-<script src="/pace-dashboard-gate.js"></script>
+<script src="./pace-dashboard-gate.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-<title>Achievements · PACE 2027</title>
-<link rel="stylesheet" href="/pace-theme.css">
+<title>Achievements Â· PACE 2027</title>
+<link rel="stylesheet" href="./pace-theme.css">
 </head>
 <body>
 <div class="pace-app acad-app">
   <div class="pace-overlay acad-overlay" id="pace-overlay"></div>
   <aside class="pace-sidebar acad-sidebar" id="pace-sidebar">
     <div class="pace-brand acad-sidebar-brand" data-logo></div>
-    <a href="/" target="_top" class="pace-home-link acad-home-link">← Back to home</a>
+    <a href="./" target="_top" class="pace-home-link acad-home-link">â† Back to home</a>
     <div class="pace-profile acad-profile-card">
       <span class="pace-profile-badge acad-profile-badge" id="pace-profile-badge">YOG</span>
     </div>
     <nav class="pace-nav acad-nav" id="pace-nav"></nav>
-    <div class="pace-sb-footer acad-sidebar-footer">PACE 2027 · YOG Batch</div>
+    <div class="pace-sb-footer acad-sidebar-footer">PACE 2027 Â· YOG Batch</div>
   </aside>
   <div class="pace-main acad-main">
-    <a href="/placement-journey" target="_top" class="pace-ach-journey-banner pace-reveal">
+    <a href="./placement-journey" target="_top" class="pace-ach-journey-banner pace-reveal">
       <div class="pace-ach-journey-copy">
         <span class="pace-ach-journey-eyebrow">Placement IQ</span>
         <div class="pace-ach-journey-title">Want to see how they got here?</div>
-        <p class="pace-ach-journey-sub">Explore the full placement journey — assessments, milestones, and what it takes to reach an offer.</p>
+        <p class="pace-ach-journey-sub">Explore the full placement journey â€” assessments, milestones, and what it takes to reach an offer.</p>
       </div>
-      <span class="pace-ach-journey-cta">View Placement IQ →</span>
+      <span class="pace-ach-journey-cta">View Placement IQ â†’</span>
     </a>
 
     <h1 class="pace-page-title pace-reveal">Achievements</h1>
@@ -49,10 +49,10 @@
     </div>
   </div>
 </div>
-<script src="/pace-logo.js"></script>
-<script src="/pace-icons.js"></script>
-<script src="/pace-nav.js"></script>
-<script src="/placement-engine.js"></script>
+<script src="./pace-logo.js"></script>
+<script src="./pace-icons.js"></script>
+<script src="./pace-nav.js"></script>
+<script src="./placement-engine.js"></script>
 <script>
 initPaceShell('announcements');
 
@@ -61,13 +61,13 @@ function achInitials(name) {
 }
 
 var ACH_REACT_KEY = 'pace_ach_user_reacts';
-var ACH_REACTION_EMOJIS = ['👏', '🎉', '🔥'];
+var ACH_REACTION_EMOJIS = ['ðŸ‘', 'ðŸŽ‰', 'ðŸ”¥'];
 
 var achievements = [
-  { id: 'ach-harshawardhan', name: 'Harshawardhan L.', company: 'Amazon', package: '22 LPA', points: 8420, hook: 'Placed · AI Track', date: 'Jun 24' },
-  { id: 'ach-priya', name: 'Priya Sharma', company: 'Flipkart', package: '16 LPA', points: 7180, hook: 'Placed · DSA Track', date: 'Jun 22' },
-  { id: 'ach-arjun', name: 'Arjun Mehta', company: 'Google', package: '28 LPA', points: 9105, hook: 'GSoC → Offer', date: 'Jun 20' },
-  { id: 'ach-sneha', name: 'Sneha Reddy', company: 'Microsoft', package: '20 LPA', points: 7650, hook: 'Placed · Dev Track', date: 'Jun 18' },
+  { id: 'ach-harshawardhan', name: 'Harshawardhan L.', company: 'Amazon', package: '22 LPA', points: 8420, hook: 'Placed Â· AI Track', date: 'Jun 24' },
+  { id: 'ach-priya', name: 'Priya Sharma', company: 'Flipkart', package: '16 LPA', points: 7180, hook: 'Placed Â· DSA Track', date: 'Jun 22' },
+  { id: 'ach-arjun', name: 'Arjun Mehta', company: 'Google', package: '28 LPA', points: 9105, hook: 'GSoC â†’ Offer', date: 'Jun 20' },
+  { id: 'ach-sneha', name: 'Sneha Reddy', company: 'Microsoft', package: '20 LPA', points: 7650, hook: 'Placed Â· Dev Track', date: 'Jun 18' },
   { id: 'ach-rahul', name: 'Rahul K.', company: 'Razorpay', package: '18 LPA', points: 6920, hook: 'Full-stack badge', date: 'Jun 15' },
   { id: 'ach-ananya', name: 'Ananya P.', company: 'Goldman Sachs', package: '24 LPA', points: 8010, hook: 'OA cleared', date: 'Jun 12' }
 ];
@@ -81,7 +81,7 @@ function saveAchUserReacts(data) {
 }
 
 function achReactionBases(i) {
-  return { '👏': 40 + i * 8, '🎉': 22 + i * 5, '🔥': 12 + i * 3 };
+  return { 'ðŸ‘': 40 + i * 8, 'ðŸŽ‰': 22 + i * 5, 'ðŸ”¥': 12 + i * 3 };
 }
 
 function renderReactions(achId, i) {
@@ -136,9 +136,9 @@ renderAchFeed();
 
 var updates = [
   { tag: 'Placement', title: 'Pro tier drives open Jun 30', desc: 'Pro-rank students can register.', date: 'Jun 22', pri: 'high' },
-  { tag: 'Company', title: 'Infosys PPT — Jul 3', desc: 'Virtual talk on OA format & packages.', date: 'Jun 21', pri: 'med' },
-  { tag: 'Hackathon', title: 'AI Buildathon — register', desc: '48-hr agent sprint. XP + badges.', date: 'Jun 18', pri: 'med' },
-  { tag: 'Contest', title: 'DSA Contest #14 — Sat', desc: '10 AM IST. Join via DSA Track.', date: 'Jun 14', pri: 'low' }
+  { tag: 'Company', title: 'Infosys PPT â€” Jul 3', desc: 'Virtual talk on OA format & packages.', date: 'Jun 21', pri: 'med' },
+  { tag: 'Hackathon', title: 'AI Buildathon â€” register', desc: '48-hr agent sprint. XP + badges.', date: 'Jun 18', pri: 'med' },
+  { tag: 'Contest', title: 'DSA Contest #14 â€” Sat', desc: '10 AM IST. Join via DSA Track.', date: 'Jun 14', pri: 'low' }
 ];
 
 document.getElementById('ann-feed').innerHTML = updates.map(function(u, i) {
@@ -168,3 +168,4 @@ initPaceReveal();
 </script>
 </body>
 </html>
+

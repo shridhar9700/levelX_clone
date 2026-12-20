@@ -1,14 +1,14 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PACE Dashboard Restricted · PACE 2027</title>
+<title>PACE Dashboard Restricted Â· PACE 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/pace-brand.css">
-<link rel="icon" href="/brand/academy-icon.png" type="image/png">
+<link rel="stylesheet" href="./pace-brand.css">
+<link rel="icon" href="./brand/academy-icon.png" type="image/png">
 <style>
   html, body {
     margin: 0;
@@ -169,18 +169,18 @@
   <div class="pay-card">
     <div class="pay-brand" id="pay-logo"></div>
     <p class="pay-kicker" id="pay-kicker">PACE 2027</p>
-    <h1 class="pay-title" id="pay-title">🔒 PACE Dashboard Restricted</h1>
+    <h1 class="pay-title" id="pay-title">ðŸ”’ PACE Dashboard Restricted</h1>
     <p class="pay-msg" id="pay-msg">We noticed an outstanding payment associated with your account. Please complete the due amount to access your personalized PACE Dashboard.</p>
-    <p class="pay-hint" id="pay-hint">If you've recently completed your payment, please log out and log back in to refresh your dashboard access — or open PACE in an Incognito / Private window and sign in again.</p>
+    <p class="pay-hint" id="pay-hint">If you've recently completed your payment, please log out and log back in to refresh your dashboard access â€” or open PACE in an Incognito / Private window and sign in again.</p>
     <p class="pay-help" id="pay-help">How would you like to proceed?</p>
     <div class="pay-cta-row">
-      <button class="pay-cta" id="pay-btn-willing">✅ Yes, I'm willing to pay</button>
-      <button class="pay-cta pay-cta--outline" id="pay-btn-issues">⚠️ No, I have issues</button>
+      <button class="pay-cta" id="pay-btn-willing">âœ… Yes, I'm willing to pay</button>
+      <button class="pay-cta pay-cta--outline" id="pay-btn-issues">âš ï¸ No, I have issues</button>
     </div>
-    <a class="pay-secondary" href="/" id="pay-back">Back to home</a>
+    <a class="pay-secondary" href="./" id="pay-back">Back to home</a>
   </div>
 </div>
-<script src="/pace-logo.js"></script>
+<script src="./pace-logo.js"></script>
 <script>
   (function () {
     var CONTACT_URL = 'https://forms.ccbp.in/form/acad-payment-concerns/?source=pace';
@@ -229,8 +229,8 @@
     var reason = params.get('reason');
 
     if (reason === 'wrong-cohort') {
-      // Paid student but not YOG 2027 — no enrollment CTA, just inform them.
-      document.title = "No access · PACE 2027";
+      // Paid student but not YOG 2027 â€” no enrollment CTA, just inform them.
+      document.title = "No access Â· PACE 2027";
       var titleEl = document.getElementById('pay-title');
       var msgEl = document.getElementById('pay-msg');
       var hintEl = document.getElementById('pay-hint');
@@ -256,3 +256,4 @@
 </script>
 </body>
 </html>
+

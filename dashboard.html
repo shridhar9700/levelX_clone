@@ -1,16 +1,16 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-<script src="/pace-dashboard-gate.js"></script>
+<script src="./pace-dashboard-gate.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-<title>Go to Dashboard · PACE 2027</title>
-<link rel="stylesheet" href="/pace-theme.css?v=20260923-placement-insights1">
-<link rel="stylesheet" href="/competency-pages.css?v=20260923-placement-insights1">
-<link rel="stylesheet" href="/nasscom-banner.css">
+<title>Go to Dashboard Â· PACE 2027</title>
+<link rel="stylesheet" href="./pace-theme.css?v=20260923-placement-insights1">
+<link rel="stylesheet" href="./competency-pages.css?v=20260923-placement-insights1">
+<link rel="stylesheet" href="./nasscom-banner.css">
 </head>
 <body>
 <div class="pace-app acad-app">
@@ -18,10 +18,10 @@
   <aside class="pace-sidebar acad-sidebar" id="pace-sidebar">
     <div class="pace-brand acad-sidebar-brand" data-logo></div>
     <div class="pace-profile acad-profile-card">
-      <span class="pace-profile-badge acad-profile-badge" id="pace-profile-badge">Pro · 8–12 LPA</span>
+      <span class="pace-profile-badge acad-profile-badge" id="pace-profile-badge">Pro Â· 8â€“12 LPA</span>
     </div>
     <nav class="pace-nav acad-nav" id="pace-nav" aria-label="Main navigation"></nav>
-    <div class="pace-sb-footer acad-sidebar-footer">PACE 2027 · Batch 2027 YOG</div>
+    <div class="pace-sb-footer acad-sidebar-footer">PACE 2027 Â· Batch 2027 YOG</div>
   </aside>
 
   <div class="acad-body">
@@ -43,7 +43,7 @@
           </span>
           <h2 class="dash-insights-title" id="dash-insights-title">Get Inside the Hiring Room</h2>
           <p class="dash-insights-desc">Know what recruiters look for, what to prepare, and how hiring decisions are made.</p>
-          <a class="dash-insights-cta" href="https://meetings.ccbp.in/mid/placement-insights" target="_blank" rel="noopener noreferrer">Explore Placement Insights →</a>
+          <a class="dash-insights-cta" href="https://meetings.ccbp.in/mid/placement-insights" target="_blank" rel="noopener noreferrer">Explore Placement Insights â†’</a>
         </div>
         <div class="dash-insights-art" aria-hidden="true">
           <svg viewBox="0 0 480 360" role="img" focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -173,18 +173,18 @@
   </div>
 </div>
 
-<script src="/pace-logo.js"></script>
-<script src="/pace-icons.js"></script>
-<script src="/pace-nav.js"></script>
-<script src="/pace-user-progress.js"></script>
-<script src="/placement-engine.js"></script>
-<script src="/competency-engine.js"></script>
-<script src="/competency-v7-patch.js"></script>
-<script src="/pace-backend-api.js"></script>
-<script src="/pace-dashboard.js?v=performance-1"></script>
-<script src="/pace-user-dashboard.js"></script>
-<script src="/pace-banner-tracking.js"></script>
-<script src="/nasscom-banner.js"></script>
+<script src="./pace-logo.js"></script>
+<script src="./pace-icons.js"></script>
+<script src="./pace-nav.js"></script>
+<script src="./pace-user-progress.js"></script>
+<script src="./placement-engine.js"></script>
+<script src="./competency-engine.js"></script>
+<script src="./competency-v7-patch.js"></script>
+<script src="./pace-backend-api.js"></script>
+<script src="./pace-dashboard.js?v=performance-1"></script>
+<script src="./pace-user-dashboard.js"></script>
+<script src="./pace-banner-tracking.js"></script>
+<script src="./nasscom-banner.js"></script>
 <script>
 initPaceShell('dashboard');
 loadNasscomBanner('dash-nasscom-banner');
@@ -219,9 +219,10 @@ initUserDashboardFromBackend().then(function () {
   var badge = document.getElementById('pace-profile-badge');
   if (badge && !window.PACE_USER_DASHBOARD) {
     var v = getVerifiedCompetencyCount();
-    badge.textContent = v ? v + ' verified · ' + COMPETENCY_ENGINE.verifiedPackage + '+' : getPaceTierLabel();
+    badge.textContent = v ? v + ' verified Â· ' + COMPETENCY_ENGINE.verifiedPackage + '+' : getPaceTierLabel();
   }
 });
 </script>
 </body>
 </html>
+
